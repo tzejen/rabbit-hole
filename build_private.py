@@ -53,6 +53,7 @@ def load_channel_meta():
                     if k_l == "github_user": meta["github_user"] = v.strip()
                     elif k_l == "github_repo": meta["github_repo"] = v.strip()
                     elif k_l == "author": meta["author"] = v.strip()
+                    elif k_l == "analytics_url": meta["analytics_url"] = v.strip().rstrip("/")
     return meta
 
 CHANNEL_META = load_channel_meta()
@@ -373,6 +374,9 @@ def generate_private_html(output_dir, series_info, episodes, ref_docs, docs_cont
     from build_html import render_player_html
 
     data_bundle = {
+        "channel": {
+            "analytics_url": CHANNEL_META.get("analytics_url", "")
+        },
         "series": [series_info],
         "episodes": episodes,
         "ref_docs_list": ref_docs,

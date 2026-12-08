@@ -6,8 +6,11 @@
 GitHub_User: tzejen
 GitHub_Repo: rabbit-hole
 
-# 音訊伺服器網址（Cloudflare R2 直連，提供 iOS 完整相容的 audio/mp4 與 Range 串流）
-Audio_Base_Url: https://pub-a6ff172b569e4ff0b2359afe89300c57.r2.dev
+# 音訊伺服器網址（透過 Cloudflare Worker 代理 R2，提供 iOS 完整相容 Range 串流與私密下載統計）
+Audio_Base_Url: https://rabbit-hole-media.tzejen.workers.dev
+
+# 網頁事件追蹤網址（用於統計專題開啟、單集播放、文獻檢視）
+Analytics_Url: https://rabbit-hole-media.tzejen.workers.dev/track
 
 # 頻道基本資料
 Title: 兔子洞筆記

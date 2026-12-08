@@ -1624,6 +1624,49 @@ def render_player_html(data, is_private=False):
   <script>
     const PODCAST_DATA = {data_json_str};
     const IS_PRIVATE = {is_private_js};
+    const ANALYTICS_URL = (PODCAST_DATA.channel && PODCAST_DATA.channel.analytics_url) || '';
+
+    let lastTrackedViewKey = '';
+    let lastTrackedPlayKey = '';
+
+    function trackEvent(eventType, extra = {{}}) {{
+      try {{
+        if (!ANALYTICS_URL) return;
+        if (window.location.protocol === 'file:' && !window.location.search.includes('track_local=1')) return;
+        const payload = JSON.stringify({{
+          event: eventType,
+          is_private: IS_PRIVATE,
+          referrer: document.referrer || '',
+          ...extra,
+        }});
+        if (navigator.sendBeacon) {{
+          const blob = new Blob([payload], {{ type: 'text/plain;charset=UTF-8' }});
+          navigator.sendBeacon(ANALYTICS_URL, blob);
+        }} else {{
+          fetch(ANALYTICS_URL, {{
+            method: 'POST',
+            mode: 'cors',
+            keepalive: true,
+            headers: {{ 'Content-Type': 'text/plain;charset=UTF-8' }},
+            body: payload,
+          }}).catch(() => {{}});
+        }}
+      }} catch (e) {{}}
+    }}
+
+    function trackEpisodePlay(ep, mode) {{
+      if (!ep) return;
+      const playKey = `${{ep.series_id}}|${{ep.release_filename}}|${{mode}}`;
+      if (lastTrackedPlayKey === playKey) return;
+      lastTrackedPlayKey = playKey;
+      trackEvent('episode_play', {{
+        series_id: ep.series_id || '',
+        series_title: ep.series_title || '',
+        episode_id: ep.release_filename || ep.filename || '',
+        episode_title: ep.title || '',
+        media_mode: mode || 'audio',
+      }});
+    }}
 
     let activeSeriesId = 'home'; // 'home' or series_id ('cave02', 'cave01')
     let currentPlayingEp = null;
@@ -1833,6 +1876,10 @@ def render_player_html(data, is_private=False):
         if (videoTheater) videoTheater.style.display = 'none';
         epList.style.display = 'none';
         headerSeriesBtn.style.display = 'none';
+        if (lastTrackedViewKey !== 'home') {{
+          lastTrackedViewKey = 'home';
+          trackEvent('page_view', {{ series_id: 'home', series_title: '首頁' }});
+        }}
       }} else {{
         // Series Mode: Show Hero, Resources, and Episodes of that specific series
         overviewSec.style.display = 'none';
@@ -1846,6 +1893,13 @@ def render_player_html(data, is_private=False):
 
         const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
         if (curSeries) {{
+          if (lastTrackedViewKey !== curSeries.id) {{
+            lastTrackedViewKey = curSeries.id;
+            trackEvent('series_open', {{
+              series_id: curSeries.id,
+              series_title: curSeries.title || curSeries.id,
+            }});
+          }}
           document.getElementById('heroCoverImg').src = curSeries.cover_url || `assets/${{curSeries.cover_dst_name}}`;
           document.getElementById('heroCaveTag').textContent = curSeries.cave_number;
           document.getElementById('heroTitle').textContent = curSeries.title;
@@ -1884,12 +1938,13 @@ def render_player_html(data, is_private=False):
       }}
       box.style.display = 'flex';
       wrap.innerHTML = docs.map(doc => {{
+        const safeTitle = String(doc.title || '').replace(/'/g, "\\'");
         if (doc.is_pdf) {{
-          return `<a href="${{doc.url}}" target="_blank" class="resource-pill" title="查看 PDF 文件">📄 ${{doc.title}}</a>`;
+          return `<a href="${{doc.url}}" target="_blank" class="resource-pill" title="查看 PDF 文件" onclick="trackDocClick('${{doc.id}}', '${{safeTitle}}')">📄 ${{doc.title}}</a>`;
         }} else if (doc.is_download) {{
-          return `<a href="${{doc.url}}" download class="resource-pill" title="下載文件">📝 ${{doc.title}}</a>`;
+          return `<a href="${{doc.url}}" download class="resource-pill" title="下載文件" onclick="trackDocClick('${{doc.id}}', '${{safeTitle}}')">📝 ${{doc.title}}</a>`;
         }} else {{
-          return `<button class="resource-pill" onclick="openDocModal('${{doc.id}}', '${{doc.title}}')">📑 ${{doc.title}}</button>`;
+          return `<button class="resource-pill" onclick="openDocModal('${{doc.id}}', '${{safeTitle}}')">📑 ${{doc.title}}</button>`;
         }}
       }}).join('');
     }}
@@ -1953,6 +2008,15 @@ def render_player_html(data, is_private=False):
       }} else {{
         el.classList.add('show');
         btn.textContent = '收合 ▴';
+        const ep = PODCAST_DATA.episodes.find(e => e.release_filename === relFname);
+        if (ep) {{
+          trackEvent('episode_expand', {{
+            series_id: ep.series_id || '',
+            series_title: ep.series_title || '',
+            episode_id: ep.release_filename || ep.filename || '',
+            episode_title: ep.title || '',
+          }});
+        }}
       }}
     }}
 
@@ -2401,6 +2465,7 @@ def render_player_html(data, is_private=False):
       isPlaying = true;
       updatePlayIcons(true);
       updateAllCardPlayStates(true);
+      trackEpisodePlay(currentPlayingEp, 'audio');
     }});
 
     audio.addEventListener('pause', () => {{
@@ -2450,6 +2515,7 @@ def render_player_html(data, is_private=False):
         isPlaying = true;
         updatePlayIcons(true);
         updateAllCardPlayStates(true);
+        trackEpisodePlay(currentPlayingEp, 'video');
       }});
 
       video.addEventListener('pause', () => {{
@@ -2503,6 +2569,16 @@ def render_player_html(data, is_private=False):
       }}
     }}
 
+    function trackDocClick(docId, docTitle) {{
+      const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
+      trackEvent('doc_open', {{
+        series_id: curSeries ? curSeries.id : activeSeriesId,
+        series_title: curSeries ? curSeries.title : '',
+        episode_id: docId || '',
+        episode_title: docTitle || '',
+      }});
+    }}
+
     function openDocModal(docId, docTitle) {{
       const modal = document.getElementById('resourceModal');
       const title = document.getElementById('resourceModalTitle');
@@ -2511,6 +2587,7 @@ def render_player_html(data, is_private=False):
       title.textContent = `📑 ${{docTitle}}`;
       box.textContent = PODCAST_DATA.series_docs_content[docId] || '尚無文檔內容。';
       modal.classList.add('active');
+      trackDocClick(docId, docTitle);
     }}
 
     function closeModal(id) {{
@@ -2521,6 +2598,12 @@ def render_player_html(data, is_private=False):
       const input = document.getElementById('modalFeedInput');
       input.select();
       navigator.clipboard.writeText(input.value).then(() => showToast('已複製！請至 Apple Podcasts 貼上'));
+      const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
+      trackEvent('rss_copy', {{
+        series_id: curSeries ? curSeries.id : 'all',
+        series_title: curSeries ? curSeries.title : '全頻道',
+        episode_title: input.value || '',
+      }});
     }}
 
     function showToast(msg) {{

@@ -89,6 +89,8 @@ def load_channel_meta():
                         meta["github_repo"] = v_clean
                     elif k_lower == "audio_base_url":
                         meta["audio_base_url"] = v_clean.rstrip("/")
+                    elif k_lower == "analytics_url":
+                        meta["analytics_url"] = v_clean.rstrip("/")
 
     meta["description"] = "\n".join(desc_lines).strip() if desc_lines else ""
     return meta
