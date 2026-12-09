@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>兔子洞筆記・第七窟：張愛玲：華麗之外</title>
+    <itunes:subtitle>Notes from the Rabbit Hole</itunes:subtitle>
+    <language>zh-tw</language>
+    <itunes:summary>兔子洞筆記系列專題：張愛玲：華麗之外</itunes:summary>
+    <description>兔子洞筆記系列專題：張愛玲：華麗之外</description>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave07.jpg"/>
+    <copyright>© 2026 兔子洞筆記</copyright>
+    <itunes:author>兔子洞筆記</itunes:author>
+    <itunes:owner>
+      <itunes:name>兔子洞筆記</itunes:name>
+      <itunes:email></itunes:email>
+    </itunes:owner>
+    <itunes:category text="History">
+      <itunes:category text="Asian History"/>
+    </itunes:category>
+    <item>
+      <title>H07E01 參差對照的語言機器</title>
+      <itunes:title>H07E01 參差對照的語言機器</itunes:title>
+      <itunes:season>7</itunes:season>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <pubDate>Wed, 25 Nov 2026 12:01:00 +0000</pubDate>
+      <guid isPermaLink="false">cave07_ep01</guid>
+      <enclosure url="https://rabbit-hole-media.tzejen.workers.dev/cave07_ep01.m4a" length="10989011" type="audio/mp4"/>
+      <itunes:duration>848.15</itunes:duration>
+      <itunes:summary>從 1944 年傅雷（迅雨）〈論張愛玲的小說〉與張愛玲〈自己的文章〉的文壇交鋒切入，拆解二十三歲的她為何拒絕「大紅大綠」的悲壯而選擇「蔥綠配桃紅」的參差對照與蒼涼，並逐句細讀〈金鎖記〉的三十年前月亮、黑色電影式光影蒙太奇與終幕推到腋下的翠玉鐲子。</itunes:summary>
+      <description>從 1944 年傅雷（迅雨）〈論張愛玲的小說〉與張愛玲〈自己的文章〉的文壇交鋒切入，拆解二十三歲的她為何拒絕「大紅大綠」的悲壯而選擇「蔥綠配桃紅」的參差對照與蒼涼，並逐句細讀〈金鎖記〉的三十年前月亮、黑色電影式光影蒙太奇與終幕推到腋下的翠玉鐲子。</description>
+      <content:encoded><![CDATA[<p>從 1944 年傅雷（迅雨）〈論張愛玲的小說〉與張愛玲〈自己的文章〉的文壇交鋒切入，拆解二十三歲的她為何拒絕「大紅大綠」的悲壯而選擇「蔥綠配桃紅」的參差對照與蒼涼，並逐句細讀〈金鎖記〉的三十年前月亮、黑色電影式光影蒙太奇與終幕推到腋下的翠玉鐲子。</p>]]></content:encoded>
+      <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave07.jpg"/>
+    </item>
+    <item>
+      <title>H07E02 閱讀基因與練兵場</title>
+      <itunes:title>H07E02 閱讀基因與練兵場</itunes:title>
+      <itunes:season>7</itunes:season>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <pubDate>Wed, 25 Nov 2026 12:02:00 +0000</pubDate>
+      <guid isPermaLink="false">cave07_ep02</guid>
+      <enclosure url="https://rabbit-hole-media.tzejen.workers.dev/cave07_ep02.m4a" length="10207519" type="audio/mp4"/>
+      <itunes:duration>789.44</itunes:duration>
+      <itunes:summary>拆解張愛玲如何從古典底色、聖瑪利亞女校雙語環境、蕭伯納與毛姆的冷眼解剖，到香港大學史學與現代視覺藝術的四重複合訓練，鍛造出23歲即成熟的寫作機器。</itunes:summary>
+      <description>拆解張愛玲如何從古典底色、聖瑪利亞女校雙語環境、蕭伯納與毛姆的冷眼解剖，到香港大學史學與現代視覺藝術的四重複合訓練，鍛造出23歲即成熟的寫作機器。</description>
+      <content:encoded><![CDATA[<p>拆解張愛玲如何從古典底色、聖瑪利亞女校雙語環境、蕭伯納與毛姆的冷眼解剖，到香港大學史學與現代視覺藝術的四重複合訓練，鍛造出23歲即成熟的寫作機器。</p>]]></content:encoded>
+      <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave07.jpg"/>
+    </item>
+    <item>
+      <title>H07E03 戰火與衣櫃裡的人類學家</title>
+      <itunes:title>H07E03 戰火與衣櫃裡的人類學家</itunes:title>
+      <itunes:season>7</itunes:season>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <pubDate>Wed, 25 Nov 2026 12:03:00 +0000</pubDate>
+      <guid isPermaLink="false">cave07_ep03</guid>
+      <enclosure url="https://rabbit-hole-media.tzejen.workers.dev/cave07_ep03.m4a" length="11746658" type="audio/mp4"/>
+      <itunes:duration>947.33</itunes:duration>
+      <itunes:summary>從1943年英文刊物《二十世紀》發表的〈更衣記〉原版與中文重寫出發，以1942–1945淪陷上海與1941戰火香港兩個現場，拆解張愛玲如何以文化人類學家的冷眼記錄亂世裡人們對衣服與日常體面的執念。</itunes:summary>
+      <description>從1943年英文刊物《二十世紀》發表的〈更衣記〉原版與中文重寫出發，以1942–1945淪陷上海與1941戰火香港兩個現場，拆解張愛玲如何以文化人類學家的冷眼記錄亂世裡人們對衣服與日常體面的執念。</description>
+      <content:encoded><![CDATA[<p>從1943年英文刊物《二十世紀》發表的〈更衣記〉原版與中文重寫出發，以1942–1945淪陷上海與1941戰火香港兩個現場，拆解張愛玲如何以文化人類學家的冷眼記錄亂世裡人們對衣服與日常體面的執念。</p>]]></content:encoded>
+      <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave07.jpg"/>
+    </item>
+  </channel>
+</rss>

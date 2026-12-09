@@ -140,7 +140,7 @@ def load_caves_list():
                                 if "【系列簡介】" in dl:
                                     collected = []
                                     for follow in dlines[didx+1:]:
-                                        if follow.startswith("【各集目錄】") or follow.startswith("【隨身") or follow.startswith("■") or follow.startswith("第 "):
+                                        if follow.startswith("【") or follow.startswith("■") or follow.startswith("第 "):
                                             break
                                         if follow.strip():
                                             collected.append(follow.strip())
@@ -375,7 +375,7 @@ def scan_and_collect_episodes():
             mp4 = MP4(fpath)
 
             title_tag = mp4.tags.get("©nam", [fname[:-4]])[0]
-            clean_title = re.sub(r"^(?:Ep\d+|H\d+E\d+|\d+)[\s\-_:：]*", "", title_tag).strip()
+            clean_title = re.sub(r"^(?:Ep\d+|H\d+E\d+|\d+)[\s\-_:：]*", "", title_tag, flags=re.IGNORECASE).strip()
             formatted_title = f"H{s_info['season_num']:02d}E{ep_num:02d} {clean_title}"
 
             artist_tag = mp4.tags.get("©ART", [CHANNEL_META["author"]])[0]
