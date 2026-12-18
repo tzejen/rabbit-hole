@@ -196,13 +196,29 @@ def build_private_series(entry):
     if not series_desc:
         series_desc = f"{s_title} 專題未公開播放頁面。"
 
-    # Scan episodes
+    # Scan episodes (prefer unversioned XX_*.m4a; fallback to highest versioned XX_vX.Y_*.m4a)
     m4a_files = sorted([
         f for f in glob.glob(os.path.join(s_dir, "[0-9][0-9]_*.m4a"))
         if "Candidate" not in os.path.basename(f)
         and "MicroCut" not in os.path.basename(f)
         and "_v" not in os.path.basename(f)
     ])
+    if not m4a_files:
+        grouped_m4as = {}
+        for fpath in sorted(glob.glob(os.path.join(s_dir, "[0-9][0-9]_v*.m4a"))):
+            fname = os.path.basename(fpath)
+            if "Candidate" in fname or "MicroCut" in fname:
+                continue
+            m = re.match(r"^(\d{2})_v(\d+)\.(\d+)_.*\.m4a$", fname)
+            if not m:
+                continue
+            ep_num = int(m.group(1))
+            ver = (int(m.group(2)), int(m.group(3)))
+            grouped_m4as.setdefault(ep_num, []).append((ver, fpath))
+        m4a_files = [
+            max(cands, key=lambda c: c[0])[1]
+            for _, cands in sorted(grouped_m4as.items())
+        ]
 
     episodes = []
     user = CHANNEL_META.get("github_user", "tzejen")

@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>走讀深府城：台南四百年的隱身地景與人物傳奇 — 兔子洞筆記</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="cover_channel.png">
+  <style>
+    :root {
+      --bg-midnight: #0b1120;
+      --bg-card: #131d35;
+      --bg-card-hover: #192745;
+      --bg-player: #0f172a;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d478;
+      --gold-dim: #997e29;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: rgba(212, 175, 55, 0.2);
+      --border-focus: rgba(212, 175, 55, 0.5);
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 140px;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: var(--gold-primary);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Sticky/Fixed Header Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+    }
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 400;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      outline: none;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dim) 100%);
+      color: #0b1120;
+      font-weight: 600;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+      text-decoration: none;
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.05);
+      text-decoration: none;
+    }
+
+    /* Breadcrumbs / Back button in Series View */
+    .series-nav-bar {
+      margin: 20px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      background: var(--gold-primary);
+      color: #0b1120;
+      text-decoration: none;
+      border-color: var(--gold-primary);
+    }
+
+    /* Series Cards Overview (Full-width vertical stack, sorted newest to oldest) */
+    .series-overview-section {
+      margin: 24px 0 32px;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .series-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .series-promo-card {
+      background: linear-gradient(145deg, #131d35 0%, #172442 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      position: relative;
+      cursor: pointer;
+    }
+    .series-promo-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.18);
+    }
+    .series-promo-cover {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    .series-promo-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .series-card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .series-title-group {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .series-promo-cave {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: inline-block;
+    }
+    .series-promo-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .series-promo-title:hover {
+      color: var(--gold-light);
+    }
+
+    .series-toggle-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .series-toggle-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .series-promo-desc {
+      display: none;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding: 10px 14px;
+      background: rgba(11, 17, 32, 0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-primary);
+      margin: 4px 0 6px;
+    }
+    .series-promo-desc.show {
+      display: block;
+    }
+
+    .series-promo-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+    }
+    .series-promo-stat {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .series-promo-stat b {
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .series-card-resources {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .series-card-res-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .enter-series-btn {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 4px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .enter-series-btn:hover {
+      background: var(--gold-primary);
+      color: #0b1120;
+      border-color: var(--gold-primary);
+    }
+
+    /* Series Hero Banner (Dedicated Series View) */
+    .hero-banner {
+      background: linear-gradient(145deg, #131d35 0%, #172442 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px;
+      margin: 20px 0 24px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .hero-cover {
+      width: 170px;
+      height: 170px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .hero-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .hero-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .hero-cave-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .hero-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .hero-desc {
+      display: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: rgba(11, 17, 32, 0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-primary);
+      text-align: left;
+    }
+    .hero-desc.show {
+      display: block;
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .stat-item b {
+      color: var(--gold-light);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-credits {
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .series-resources {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .resources-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .resources-pills-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .resource-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .resource-pill:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* Episodes List */
+    .episodes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .episode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: all 0.2s ease;
+    }
+    .episode-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-focus);
+    }
+    .episode-card.is-playing {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.06);
+    }
+    .ep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .ep-main-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .ep-play-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ep-play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-color);
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .episode-card:hover .ep-play-btn {
+      background: var(--gold-primary);
+      color: #0b1120;
+      transform: scale(1.05);
+    }
+    .episode-card.is-playing .ep-play-btn {
+      background: var(--gold-primary);
+      color: #0b1120;
+    }
+    .ep-duration-tag {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: monospace;
+      white-space: nowrap;
+    }
+    .ep-text-block {
+      flex: 1;
+      min-width: 0;
+    }
+    .ep-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .episode-card.is-playing .ep-title {
+      color: var(--gold-light);
+    }
+    .ep-toggle-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .ep-toggle-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+    .ep-details {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .ep-details.show {
+      display: block;
+    }
+    .ep-summary-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .chapters-title {
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .chapters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chapter-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .chapter-pill:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+    .chapter-time {
+      font-family: monospace;
+      color: var(--gold-dim);
+      font-size: 11px;
+    }
+
+    /* Bottom Persistent Audio Player */
+    .bottom-player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 24px;
+      box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.6);
+      z-index: 200;
+    }
+    .player-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 260px;
+      min-width: 0;
+    }
+    .track-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .track-text {
+      min-width: 0;
+    }
+    .track-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 12px;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+    .ctrl-btn:hover {
+      color: var(--gold-light);
+    }
+    .ctrl-btn-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .ctrl-btn-play:hover {
+      transform: scale(1.08);
+      background: var(--gold-light);
+    }
+    .progress-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-label {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text-dim);
+      width: 42px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold-primary);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    .player-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: auto;
+      min-width: 100px;
+      flex-shrink: 0;
+      justify-content: flex-end;
+    }
+    .speed-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-switch-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .mode-switch-btn:hover {
+      background: var(--gold-primary);
+      color: #0b1120;
+      border-color: var(--gold-primary);
+    }
+
+    /* Video Theater Stage */
+    .video-theater {
+      background: linear-gradient(145deg, #131d35 0%, #172442 100%);
+      border: 1px solid var(--border-focus);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .video-theater-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .video-theater-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+      padding: 3px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .video-theater-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-theater-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .video-ctrl-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .video-ctrl-pill:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .video-ctrl-pill.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .video-stage-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #videoElement {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+    .video-theater-chapters {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .chapter-pill.active-chapter {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .chapter-pill.active-chapter .chapter-time {
+      color: var(--gold-light);
+    }
+    .media-badge-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .ep-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ep-video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 2px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ep-actions-col {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ep-audio-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .ep-audio-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+    .modal-window {
+      background: #131d35;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      color: #ffffff;
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .feed-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .feed-input {
+      flex: 1;
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--gold-light);
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .steps-list {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+    .steps-list b {
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold-primary);
+      color: #0b1120;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    .pre-box {
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.7;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-family: var(--font-stack);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 14px;
+      }
+      /* Header: prevent vertical text wrapping & hide duplicate series button */
+      .header-content {
+        padding: 10px 0;
+        gap: 8px;
+      }
+      .brand-group {
+        gap: 10px;
+      }
+      .brand-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+      }
+      .brand-title {
+        font-size: 17px;
+      }
+      .brand-subtitle {
+        font-size: 11px;
+      }
+      .header-actions .btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+      #headerSeriesFeedBtn {
+        display: none !important;
+      }
+
+      /* Section Heading: stack title and subtitle cleanly */
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-size: 19px;
+      }
+      .section-subtitle {
+        font-size: 12.5px;
+      }
+
+      /* Series Promo Card: small 64x64 square cover beside title, full-width footer below */
+      .series-promo-card {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 10px 12px;
+        padding: 14px;
+        align-items: center;
+      }
+      .series-promo-body {
+        display: contents;
+      }
+      .series-promo-cover {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .series-card-top-row {
+        grid-column: 2;
+        grid-row: 1;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .series-promo-title {
+        font-size: 15.5px;
+        line-height: 1.3;
+      }
+      .series-toggle-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+      .series-promo-desc,
+      .series-promo-footer,
+      .series-card-resources {
+        grid-column: 1 / -1;
+      }
+      .series-promo-footer {
+        gap: 10px;
+        font-size: 12.5px;
+        padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .series-card-resources {
+        gap: 6px;
+      }
+      .series-card-res-label {
+        flex-basis: 100%;
+        margin-bottom: 1px;
+      }
+
+      /* Series View Hero Banner: smaller 96x96 square cover & cleaner spacing */
+      .series-nav-bar {
+        margin: 14px 0 12px;
+        gap: 8px;
+      }
+      .back-btn,
+      .series-nav-bar .btn {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .hero-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 16px;
+        gap: 14px;
+      }
+      .hero-cover {
+        width: 96px;
+        height: 96px;
+        border-radius: 12px;
+      }
+      .hero-tag-row {
+        justify-content: center;
+      }
+      .hero-title {
+        font-size: 19px;
+      }
+      .hero-desc {
+        font-size: 13px;
+        text-align: left;
+      }
+      .hero-stats {
+        justify-content: center;
+        gap: 12px;
+        font-size: 12.5px;
+      }
+      .series-resources {
+        justify-content: center;
+      }
+      .resources-pills-wrap {
+        justify-content: center;
+      }
+
+      /* Episode Card on Mobile */
+      .episode-card {
+        padding: 12px 14px;
+      }
+      .ep-header {
+        gap: 10px;
+      }
+      .ep-main-info {
+        gap: 12px;
+      }
+      .ep-title {
+        font-size: 14.5px;
+      }
+      .ep-toggle-btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+
+      /* Bottom Persistent Audio Player: 2-row full-width mobile layout */
+      .bottom-player {
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+      .player-inner {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 8px 10px;
+        align-items: center;
+      }
+      .player-center {
+        display: contents;
+      }
+      .track-info {
+        grid-column: 1;
+        grid-row: 1;
+        width: auto;
+        gap: 8px;
+      }
+      .track-thumb {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+      }
+      .track-title {
+        font-size: 13px;
+      }
+      .track-artist {
+        font-size: 11px;
+      }
+      .controls-row {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 8px;
+      }
+      .ctrl-btn-play {
+        width: 36px;
+        height: 36px;
+      }
+      .player-right {
+        grid-column: 3;
+        grid-row: 1;
+        width: auto;
+        min-width: 0;
+        gap: 6px;
+        display: flex;
+      }
+      .speed-btn {
+        padding: 3px 6px;
+        font-size: 11px;
+      }
+      .mode-switch-btn {
+        padding: 3px 6px;
+        font-size: 11px;
+      }
+      .video-theater {
+        padding: 14px 12px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+      .video-theater-title {
+        font-size: 14.5px;
+      }
+      .video-ctrl-pill {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .ep-audio-btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .progress-row {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">已複製到剪貼簿！</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="brand-group" style="cursor: default;">
+          <img src="cover_channel.png" onerror="this.src='cover.jpg'" alt="兔子洞筆記封面" class="brand-avatar">
+          <div>
+            <div class="brand-title">兔子洞筆記</div>
+            <div class="brand-subtitle">Notes from the Rabbit Hole</div>
+          </div>
+        </div>
+        <div class="header-actions" style="display: none;">
+          <button class="btn btn-outline" onclick="openSubscribeModal('all')">
+            <span>📡 總頻道 RSS</span>
+          </button>
+          <button class="btn btn-gold" id="headerSeriesFeedBtn" style="display: none;" onclick="openCurrentSeriesFeed()">
+            <span>🎙️ 訂閱本專題</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Home View: Full-width Series Cards (sorted newest to oldest) -->
+    <section class="series-overview-section" id="seriesOverviewSection">
+      <div class="section-heading">
+        <div class="section-title">
+          <span>🏛️</span> <span>探索洞窟</span>
+        </div>
+        <div class="section-subtitle">點擊系列卡片進入專題導覽與單集收聽</div>
+      </div>
+      <div class="series-list-stack" id="seriesCardsGrid"></div>
+    </section>
+
+    <!-- Series View: Hero Banner -->
+    <section class="hero-banner" id="seriesHeroBanner" style="display: none;">
+      <img id="heroCoverImg" src="cover.jpg" alt="系列封面" class="hero-cover">
+      <div class="hero-info">
+        <div class="hero-tag-row">
+          <div class="hero-cave-tag" id="heroCaveTag">第二窟</div>
+          <button class="series-toggle-btn" id="heroDescToggleBtn" onclick="toggleHeroDesc()">簡介 ▾</button>
+        </div>
+        <h1 class="hero-title" id="heroTitle">系列標題</h1>
+        <p class="hero-desc" id="heroDesc">系列簡介說明</p>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-item">集數：<b id="heroStatCount">0 集</b></div>
+          <div class="stat-item">總長：<b id="heroStatDur">0 分鐘</b></div>
+          <div class="stat-item">狀態：<b id="heroStatStatus">已上線</b></div>
+        </div>
+
+        <div class="hero-credits" id="heroCreditsContainer"></div>
+
+        <div class="series-resources" id="seriesResourcesBox">
+          <span class="resources-label">📚 系列資料庫：</span>
+          <div class="resources-pills-wrap" id="resourcesPillsWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Theater Stage (primary player for video episodes) -->
+    <section class="video-theater" id="videoTheater" style="display: none;">
+      <div class="video-theater-header">
+        <div class="video-theater-title-wrap">
+          <span class="video-badge">🎬 影音導覽</span>
+          <div class="video-theater-title" id="videoTheaterTitle">影片標題</div>
+        </div>
+        <div class="video-theater-controls">
+          <button class="video-ctrl-pill" id="videoSubtitleToggleBtn" onclick="toggleVideoSubtitles()" style="display: none;">CC 字幕：關</button>
+          <button class="video-ctrl-pill" id="videoSpeedBtn" onclick="cycleSpeed()">1.0x</button>
+          <button class="video-ctrl-pill" id="switchToAudioBtn" onclick="switchToAudioMode()">🎧 切換純音訊</button>
+          <button class="video-ctrl-pill" onclick="closeVideoTheater()" title="收合影片播放器">✕</button>
+        </div>
+      </div>
+      <div class="video-stage-wrap">
+        <video id="videoElement" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="video-theater-chapters" id="videoTheaterChapters" style="display: none;"></div>
+    </section>
+
+    <!-- Series View: Episodes List -->
+    <div class="episodes-list" id="episodesList" style="display: none;"></div>
+  </div>
+
+  <!-- Bottom Persistent Audio Player -->
+  <div class="bottom-player" id="bottomPlayer">
+    <div class="player-inner">
+      <div class="track-info">
+        <img id="playerThumb" src="cover.jpg" class="track-thumb" alt="封面">
+        <div class="track-text">
+          <div class="track-title" id="playerTitle">點擊任一單集開始收聽</div>
+          <div class="track-artist" id="playerArtist">兔子洞筆記</div>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="controls-row">
+          <button class="ctrl-btn" onclick="playPrev()" title="上一集">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="ctrl-btn" onclick="skipTime(-15)" title="倒退 15 秒">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.2 3.16-1.98 5.12-1.98 3.53 0 6.51 2.37 7.42 5.62l2.38-.79C20.81 11.23 17.03 8 12.5 8z"/></svg>
+          </button>
+          <button class="ctrl-btn-play" id="playBtn" onclick="togglePlay()" title="播放/暫停">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+          <button class="ctrl-btn" onclick="skipTime(30)" title="快進 30 秒">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.2-3.16-1.98-5.12-1.98-3.53 0-6.51 2.37-7.42 5.62l-2.38-.79C3.19 11.23 6.97 8 11.5 8z"/></svg>
+          </button>
+          <button class="ctrl-btn" onclick="playNext()" title="下一集">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="progress-row">
+          <span class="time-label" id="currentTime">00:00</span>
+          <div class="progress-bar" id="progressBar" onclick="seek(event)">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="time-label" id="totalDuration">00:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="mode-switch-btn" id="modeSwitchBarBtn" onclick="toggleMediaMode()" style="display: none;"></button>
+        <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1.0x</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioElement" preload="metadata"></audio>
+
+  <!-- Combined Subscribe Modal -->
+  <div class="modal-backdrop" id="subscribeModal" onclick="closeModal('subscribeModal')">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('subscribeModal')">&times;</button>
+      <div class="modal-title" id="subscribeModalTitle">訂閱《兔子洞筆記》</div>
+      <p class="modal-desc" id="subscribeModalDesc">
+        複製下方的私人 Podcast RSS 訂閱連結，在任何你常用的播客 App 內貼上即可完成訂閱。
+      </p>
+      <div class="feed-box">
+        <input type="text" id="modalFeedInput" class="feed-input" readonly value="">
+        <button class="btn btn-gold" style="padding: 6px 14px; font-size: 13px;" onclick="copyModalFeed()">複製連結</button>
+      </div>
+      <h4 style="font-size: 14px; color: var(--gold-light); margin-bottom: 8px;">如何在 App 中貼上網址？</h4>
+      <ol class="steps-list">
+        <li><b>Apple Podcasts</b>：打開 App → 點擊下方「資料庫」 → 點右上角「...」 → 選擇「透過 URL 追蹤節目」並貼上。</li>
+        <li><b>Pocket Casts / Overcast</b>：直接在頂部搜尋欄貼上這段網址並按搜尋。</li>
+        <li>未來更新的所有新集數，都會自動在你的手機背景同步下載！</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Resource Document Modal -->
+  <div class="modal-backdrop" id="resourceModal" onclick="closeModal('resourceModal')">
+    <div class="modal-window" style="max-width: 720px;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('resourceModal')">&times;</button>
+      <div class="modal-title" id="resourceModalTitle">📑 參考資料</div>
+      <pre class="pre-box" id="resourceModalContent"></pre>
+    </div>
+  </div>
+
+  <script>
+    const PODCAST_DATA = {"channel": {"analytics_url": "https://rabbit-hole-media.tzejen.workers.dev/track"}, "series": [{"id": "tainan-202612-7d3e9a", "cave_number": "私人專題導聆", "title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "description": "專為台灣聽眾打造的高密度府城私房故事集——刻意繞開課本常識與夜市美食清單，用「地貌劇變、商戰經濟、百年老宅與時代人物」重新拼出一座會呼吸的台南。\n全系列共 6 集：前兩集（Ep01–02）為破冰總論，先從 1823 年曾文溪改道陸浮看懂台江內海四百年滄海桑田，再以五種歷史視角拆解只在台南待了十四個月的鄭成功；後四集（Ep03–06）依序對應四天行程動線，串起仁德車路墘糖業五分車與十鼓、漁光島三鯤鯓秋茂園、五星飯店腳下的臺南刑務所、1865 年安平洋行樟腦商戰與 1926 年臺南運河、1835 年兌悅門硓𥑮石街與筑馨居、宮後街永樂町鼓茶樓與五條港三郊自治帝國、馬雅各與巴克禮扎根府城一百六十年的情分，最後收束於戰後赤崁璽樓孝親洋樓與桂子山水交社的雷虎飛行傳奇。", "dir": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan", "cover_src": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\cover.jpg", "cover_dst_name": "cover.jpg", "cover_url": "cover.jpg", "season_num": 1, "status": "私人專題導聆"}], "episodes": [{"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 1, "title": "Ep01 消失的台江內海：四百年造陸史", "filename": "01_v1.0_消失的台江內海_四百年造陸史.m4a", "release_filename": "01_v1.0_消失的台江內海_四百年造陸史.m4a", "audio_url": "audio/01_v1.0_消失的台江內海_四百年造陸史.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\01_v1.0_消失的台江內海_四百年造陸史.m4a", "file_size": 10850212, "duration_sec": 840.608798, "duration_fmt": "14:00", "artist": "兔子洞筆記", "summary": "從不靠海的台南中西區出發，追尋四百年前「可泊千艘」的台江內海與七鯤鯓沙洲；解析 1823 年曾文溪「青暝蛇」改道造成台江陸浮與菅仔埔，以及安南區台江十六寮先民的扛厝走溪流、拜溪墘、十二佃神榕與公親寮北劍獅南石象鎮水信仰。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.068320+00:00"}, {"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 2, "title": "Ep02 只在台南待了十四個月：五種視角拆解鄭成功", "filename": "02_v1.0_只在台南待了十四個月_五種視角拆解鄭成功.m4a", "release_filename": "02_v1.0_只在台南待了十四個月_五種視角拆解鄭成功.m4a", "audio_url": "audio/02_v1.0_只在台南待了十四個月_五種視角拆解鄭成功.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\02_v1.0_只在台南待了十四個月_五種視角拆解鄭成功.m4a", "file_size": 12977297, "duration_sec": 1015.037098, "duration_fmt": "16:55", "artist": "兔子洞筆記", "summary": "鄭成功從 1661 年抵鹿耳門到 1662 年病逝，在台僅十四個月。本集從五種視角拆解他：清治、日治、戰後三政權接力造神的延平郡王祠四副面孔、東亞海商遷界令生存戰、荷蘭揆一與李科羅出使馬尼拉、中部大肚王國屯田衝突（1661 大肚社與 1670 鄭經時期沙轆社），以及施琅深仇、鄭經陳昭娘家族風暴與「國姓魚」傳說。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.253563+00:00"}, {"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 3, "title": "Ep03 糖金帝國與紅磚監獄：十鼓、漁光島與晶英酒店", "filename": "03_v1.0_糖金帝國與紅磚監獄_十鼓漁光島晶英.m4a", "release_filename": "03_v1.0_糖金帝國與紅磚監獄_十鼓漁光島晶英.m4a", "audio_url": "audio/03_v1.0_糖金帝國與紅磚監獄_十鼓漁光島晶英.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\03_v1.0_糖金帝國與紅磚監獄_十鼓漁光島晶英.m4a", "file_size": 15049894, "duration_sec": 1185.007166, "duration_fmt": "19:45", "artist": "兔子洞筆記", "summary": "串聯台南第一天三大現代景點的前世今生：從 1909 年車路墘製糖所、「第一憨種甘蔗予會社磅」、近三千公里糖鐵五分車到 1950 年代砂糖佔台灣出口與外匯七成以上並由十鼓接手；漁光島從三鯤鯓切斷成孤島與黃秋茂 1978 年海濱秋茂園；以及西門路和意路商圈腳下由山下啓次郎設計的臺南刑務所（西來庵事件、治警事件、楊華《黑潮集》）與永福路木造官舍群。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.443400+00:00"}, {"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 4, "title": "Ep04 從海上安平到硓𥑮石老宅：洋行、運河與 1846 筑馨居", "filename": "04_v1.0_從海上安平到硓𥑮石老宅_洋行運河筑馨居.m4a", "release_filename": "04_v1.0_從海上安平到硓𥑮石老宅_洋行運河筑馨居.m4a", "audio_url": "audio/04_v1.0_從海上安平到硓𥑮石老宅_洋行運河筑馨居.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\04_v1.0_從海上安平到硓𥑮石老宅_洋行運河筑馨居.m4a", "file_size": 13915847, "duration_sec": 1092.011247, "duration_fmt": "18:12", "artist": "兔子洞筆記", "summary": "拆解台南飲食甜味的糖業經濟與阿舍菜、酒家菜到總舖師辦桌譜系；從海上回望 1865 年安平開港後德記洋行與東興洋行的樟腦蔗糖商戰、1874 年法國工程師帛爾陀設計的二鯤鯓礮臺與 1926 年松本虎太打造的臺南運河；最後穿過 1835 年唯一仍在通行的古城門兌悅門，走進壓艙石鋪成的硓𥑮石街與勇哥修復的筑馨居百年老宅辦桌廚房。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.617771+00:00"}, {"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 5, "title": "Ep05 五條港三郊江湖，與扎根府城一百六十年的長老教會", "filename": "05_v1.0_五條港三郊江湖與聖誕夜的百年洋風府城.m4a", "release_filename": "05_v1.0_五條港三郊江湖與聖誕夜的百年洋風府城.m4a", "audio_url": "audio/05_v1.0_五條港三郊江湖與聖誕夜的百年洋風府城.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\05_v1.0_五條港三郊江湖與聖誕夜的百年洋風府城.m4a", "file_size": 10255344, "duration_sec": 791.777234, "duration_fmt": "13:11", "artist": "兔子洞筆記", "summary": "走進 80 公尺全台最短老街宮後街，看 1878 年打鐵鋪老屋如何化身為十鼓接手的永樂町鼓茶樓與答嘴鼓劇場；揭開清代五條港、北勢街（神農街）碼頭物流與「三郊」（北郊蘇萬利、南郊金永順、糖郊李勝興）民間自治帝國；並追索自 1865 年起馬雅各看西街行醫、太平境教會、巴克禮創辦活版印刷《台灣府城教會報》到 1895 年十月和平開城的百年情分。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.789726+00:00"}, {"series_id": "tainan-202612-7d3e9a", "cave_number": "專屬", "series_title": "走讀深府城：台南四百年的隱身地景與人物傳奇", "season": 1, "episode": 6, "title": "Ep06 一雙小腳的洋樓與桂子山起飛的雷虎", "filename": "06_v1.0_一雙小腳的洋樓與桂子山起飛的雷虎.m4a", "release_filename": "06_v1.0_一雙小腳的洋樓與桂子山起飛的雷虎.m4a", "audio_url": "audio/06_v1.0_一雙小腳的洋樓與桂子山起飛的雷虎.m4a", "local_path": "G:\\My Drive\\NotebookLM\\202612_台南深旅_Tainan\\06_v1.0_一雙小腳的洋樓與桂子山起飛的雷虎.m4a", "file_size": 17401842, "duration_sec": 1377.918549, "duration_fmt": "22:57", "artist": "兔子洞筆記", "summary": "揭開西門路巷弄「赤崁璽樓（洪東亞大樓）」的戰後傳奇——鞋商洪定根、洪定基兄弟保留日式木構屋架改建四樓半和洋共構宅邸，外牆洗石子嵌字與地方流傳為纏足母親就近看臺南大舞台戲曲的深情；再轉往南區桂子山與水交社文化園區，從 1941 年台南海軍航空隊零戰「三羽烏」與坂井三郎戰後反思，走到戰後空軍志開新村將軍村與 1953 年成立的雷虎特技小組。", "full_notes": "", "chapters": [], "cover_image": "cover.jpg", "pub_date_rfc822": "Fri, 18 Dec 2026 03:35:21 +0000", "pub_date_iso": "2026-12-18T03:35:21.984093+00:00"}], "ref_docs_list": [{"id": "tainan-202612-7d3e9a_00_走讀深旅_關鍵字與隨身說書小抄", "title": "走讀深旅_關鍵字與隨身說書小抄", "filename": "00_走讀深旅_關鍵字與隨身說書小抄.md", "series_id": "tainan-202612-7d3e9a", "ext": ".md", "is_pdf": false, "is_download": false, "url": "docs/00_走讀深旅_關鍵字與隨身說書小抄.md"}], "series_docs_content": {"tainan-202612-7d3e9a_00_走讀深旅_關鍵字與隨身說書小抄": "# 《走讀深府城》關鍵字總表與隨身說書小抄\n\n> **使用方式**：這份小抄專為「講給台灣人聽」設計——全面避開荷鄭課本常識與觀光美食清單，與 **12/23 安平（廖導）**、**12/24 五條港（廖導）**兩場現場徒步導覽精準互補。上車講故事前只需花 30 秒掃過「一句話鉤子＋隨身口訣」，就能自然展開有畫面、有反差的故事。\n\n---\n\n## 一、四天行程 × 六集對應總表\n\n| 集數 | 對應時段／行程 | 核心反差與定位 | 與現場導覽分工 |\n| :--- | :--- | :--- | :--- |\n| **Ep01** | 高鐵南下／進台南城前破冰 | 站在離海幾公里的市區，四百年前腳下卻是能停上千艘船的大海 | 先幫大家建立「水退陸進」的空間座標 |\n| **Ep02** | 高鐵接駁／長車程人物破冰 | 在台只待 **14 個月**，為何清、日、戰後三個敵對政權接力把他捧上神壇？ | 拆解五重視角與原住民衝突，不重複安平古堡磚牆細節 |\n| **Ep03** | **12/22（二）遇見台南**<br>十鼓 → 漁光島 → 晶英酒店 | 糖廠、海邊沙洲、五星飯店——前身竟是外匯心臟、免費採果樂園與大監獄 | **全程無導覽**，全靠車上說故事撐起反差 |\n| **Ep04** | **12/23（三）走進台南**<br>府城食府 → 安平導覽 → 包船 → 筑馨居 | 辦桌甜味密碼、1865 洋行商戰、1926 運河與 1835 唯一仍在通行的古城門 | **不搶講劍獅與樹屋榕樹**（留給廖導），專攻辦桌、包船海上視角與筑馨居 |\n| **Ep05** | **12/24（四）慢下來**<br>永樂町鼓茶樓 → 五條港／神農街導覽 | 80 公尺最短老街打鐵鋪與答嘴鼓、清代「三郊」地下政府、1865 起扎根 160 年的長老教會 | **不逐戶細講神農街立面**（留給廖導），專攻鼓茶樓、三郊格局與巴克禮開城 |\n| **Ep06** | **12/25（五）帶著祝福回家**<br>赤崁璽樓 → 水交社文化園區 | 戰後物資匱乏年代為小腳母親改建的四層半洋樓；從日軍零戰王牌到空軍雷虎故鄉 | **全程無導覽**，當作最後半天壓軸深情收尾 |\n\n---\n\n## 二、逐集關鍵字、字音與隨身小抄\n\n### Ep01｜消失的台江內海：四百年造陸史\n- **一句話鉤子**：「四百年前站在赤崁樓往西看，眼前根本沒有馬路，而是能停上千艘船的大海；讓海消失的，是一條瞎了眼睛亂撞的『青暝蛇』。」\n- **必備關鍵字＆讀音**：\n  - **台江內海**／**潟湖**（`xì hú`，勿唸 xiè）：「汪洋浩瀚，可泊千艘」。\n  - **七鯤鯓**（`kūn shēn`，大魚之背）：一鯤鯓（安平）→ 二鯤鯓（億載金城）→ 三鯤鯓（漁光島）→ 七鯤鯓（灣裡）；外加北邊的 **北線尾／北汕尾**（`shàn`）。\n  - **青暝蛇**：曾文溪台語俗稱，因洪峰夾泥沙自堵河床、屢次改道。\n  - **1823 年（道光三年）七月**：自 **蘇厝甲**（`cuò`）潰堤灌入台江，內海陸浮變成滿地芒草的 **菅仔埔**（菅國語 `jiān`，台語 `kuann-á-poo`）。\n  - **台江十六寮**：安南區浮覆地拓墾聚落（**公親寮**、**十二佃** `diàn`、**總頭寮**）。\n  - **厭勝物**（`yā shèng wù`）與治水記憶：**扛厝走溪流**、**拜溪墘**、道光年間種下的 **十二佃神榕**、公親寮清水寺 **北劍獅、南石象**。\n- **隨身口訣**：「外海七條大魚背，內海可泊上千船；一八二三青暝蛇，一場大水變芒草；水上浮地長出寮，神榕石象守溪流。」\n- **故事提要小抄**：\n  1. **空間反差**：先請大家想像現在離海好幾公里的西門路、赤崁樓，400 年前岸邊就是沙灘碼頭，安平與市區隔海搭船往來。\n  2. **1823 轉折**：曾文溪洪水沖進內海，幾十年間從深水良港變泥灘「菅仔埔」，安平跟府城陸連了，海港機能被迫死掉。\n  3. **人的韌性**：泉州、漳州無地農民進來洗鹽地、搭草寮，才有今天安南區滿地圖的「寮」與「佃」；遇到水患甚至「扛厝走溪流」，靠十二佃神榕與公親寮北劍獅、南石象守護家園。\n\n---\n\n### Ep02｜只在台南待了十四個月：五種視角拆解鄭成功\n- **一句話鉤子**：「清朝統治台灣兩百多年、日本五十年，鄭成功只在台灣待了短短 **14 個月**——為什麼整座台南卻像他的主題公園？而且三座完全敵對的政權，還接力把他捧上神壇。」\n- **必備關鍵字＆讀音**：\n  - **在台 14 個月**：1661 年 4 月下旬金門料羅灣出發經澎湖、農曆四月初一（西曆 4 月底）抵 **鹿耳門**；1662 年 2 月 1 日荷蘭長官 **揆一**（`kuí yī`）投降；1662 年 6 月 23 日病逝（虛歲 39 歲）。\n  - **延平郡王祠四變身**：民間私祀 **開山王廟** → **1874 牡丹社事件**後清廷 **沈葆楨**（`bǎo zhēn`）奏請平反追諡「忠節」，1875 年改官祀 **明延平郡王祠** → **1897 日治**主打母親 **田川氏**（長崎平戶）血統，改為台灣首座神社 **開山神社**（極罕見由漢人廟宇改建神社）→ **1963–1964** 重建為華北宮殿式建築。\n  - **跨海生存與外交**：父親 **鄭芝龍** 降清決裂、**1661 遷界令**（十七世紀六〇年代斷絕補給）；1662 派義大利神父 **李科羅** 赴 **馬尼拉** 勸降西班牙總督，引發排華衝突。\n  - **原住民視角（務必分清兩代）**：寓兵於農「屯田」侵佔 **大肚王國**（**拍瀑拉族** `pāi pù` 等）領域——**1661 鄭成功時期**大肚社 **阿德・狗讓**反抗、鄭將 **楊祖**中標槍亡；**1670 鄭經時期**將領 **劉國軒**半線（彰化）屯田引發 **沙轆社**（`lù`）之役，數百人「只餘六人，潛匿海口」，大肚王國自此衰落。\n  - **部屬與家族悲劇**：1651 年斬殺叛將 **施琅** 父弟，種下三十多年後（1683）施琅滅明鄭深仇；1662 年長子 **鄭經** 與乳母 **陳昭娘** 生 **鄭克𡒉**（`zāng`），鄭成功震怒下令處死妻兒遭抗命，在孤憤高燒中驟逝（《臺灣外記》記載臨終抓臉）。\n  - **飲食傳說**：**虱目魚**（`shī mù yú`／台語 `sat-ba̍k-hî`）稱「國姓魚」，「這是什麼魚？」為坊間傳說，學界另考源自西拉雅語或西班牙語。\n- **隨身口訣**：「在台只有十四月，開山、忠節、變神社；商戰遷界拼生存，馬尼拉信嚇破膽；屯田重創大肚國，施琅鄭經成悲劇。」\n- **故事提要小抄**：\n  1. **造神奇觀**：同一個祠堂，清廷為防日本把他捧成忠臣，日本總督府又靠田川氏把他變神社，戰後又重塑成民族英雄。\n  2. **別只看單一角度**：拆開五張臉（後世政治圖騰、海商繼承人、西洋勁敵、中部平埔族眼中的入侵者、對親信與家人極端嚴酷的悲劇強人），這段在車上討論張力極高。\n  3. **事實分寸**：講沙轆社屠村要講清楚是「1670 年鄭經時期劉國軒所為」，與「1661 年鄭成功時期阿德・狗讓衝突」區分開；國姓魚要說「坊間傳說」。\n\n---\n\n### Ep03｜糖金帝國與紅磚監獄：十鼓、漁光島與晶英酒店\n- **一句話鉤子**：「今天第一天走過的糖廠鼓樂、夕陽沙灘跟五星級飯店，時間倒轉回去，竟然分別是養活半個台灣的外匯提款機、免費摘水果的奇幻樂園，以及南台灣最大重刑犯監獄。」\n- **必備關鍵字＆讀音**：\n  - **十鼓／仁德糖廠**：1909 年三井系統臺灣製糖株式會社建 **車路墘**（`qián`，台語 `tshia-lōo-kînn`）製糖所、1910 開工；2003 停產、2005 十鼓承租、2007 元旦開放；保留 **糖蜜三連罐** 與老煙囪。\n  - **糖業經濟史**：日治「原料採收區域制度」與俗諺 **「第一憨，種甘蔗予會社磅」**；**五分車** 糖鐵總長逼近 **3,000 公里**（仁德 **關廟線** 載甘蔗兼學生通學）；1946 台糖「分糖制度」重建信任；**1950 年代砂糖佔台灣出口總值與外匯收入七成以上**（以農業培養工業，衍生台糖冰棒、糖蜜養豬、健素糖）。\n  - **漁光島**：原名 **三鯤鯓**，因開闢安平新港航道切斷成孤島；旅日華僑 **黃秋茂** 幼時貧窮買不起水果，1958 建東門路秋茂園、1975 建苗栗通霄秋茂園，1978 年遷建三鯤鯓木麻黃林成 **海濱秋茂園**（免門票、免費摘果、西遊記／十二生肖／牧童騎牛泥塑），1980 年代交還市府後沒落，今留北側老鐘樓遺跡。\n  - **台南晶英酒店／和意路**：清代曬泥磚地 **土墼埕**（`tǔ jī chéng`）；1896 設監、1899–1904 由獄政建築師 **山下啓次郎**（爵士樂手山下洋輔祖父）設計 **臺南刑務所**，採賓夕凡尼亞式放射狀舍房＋中央戒護臺；關過 **1915 西來庵（噍吧哖 `jiāo bā nián`）事件** 余清芳等、**1920 年代治警事件** 蔡培火與陳逢源，以及 **1927 年違反治安維持法** 入獄寫下 53 首詩集《黑潮集》的新文學詩人 **楊華**；1983 遷歸仁、1986 拆舊本體，一街之隔永福路一段保存 **原臺南刑務所木造建築群**（所長宿舍、武道場 **要道館**）。\n- **隨身口訣**：「車路墘下三千軌，砂糖曾賺七成匯；三鯤鯓上秋茂園，免費摘果老鐘樓；晶英底下放射監，一街之隔要道館。」\n- **故事提要小抄**：\n  1. **十鼓（下午 1 點進場前車上講）**：先講「第一憨種甘蔗予會社磅」的日治辛酸，再反轉到 1950 年代台糖換回七成外匯救了台灣經濟，進場看糖蜜三連罐與大齒輪就會瞬間有感。\n  2. **漁光島（傍晚 4 點半去海邊前講）**：講黃秋茂「小時候買不起一顆水果」的執念，從東門路到三鯤鯓防風林的免費樂園，40 歲以上台灣客人幾乎都記得牧童騎牛與西遊記雕像。\n  3. **晶英酒店（晚上 check-in 前講）**：揭開和意路地底的放射狀紅磚監獄，記得區分「治警事件（蔡培火、陳逢源）」和「1927 年寫《黑潮集》的楊華」，隔天清晨散步剛好去看一街之隔的所長宿舍與要道館。\n\n---\n\n### Ep04｜從海上安平到硓𥑮石老宅：洋行、運河與 1846 筑馨居\n- **一句話鉤子**：「大家來安平只盯著老街看，卻忘了從海面上回頭看這座港——一百多年前英德洋行在這裡搶樟腦搶到英國軍艦來施壓，而商船帶來的壓艙石，最後竟然砌進了今天晚上吃辦桌的清朝老宅門前。」\n- **必備關鍵字＆讀音**：\n  - **台南甜味與辦桌譜系**：產糖之地才捨得「炒糖色」，老台菜是洋蔥、扁魚、大骨與冰糖熬出的「醇厚甘甜」；富豪私廚 **阿舍菜**（`a-sià-tshài`，菊花干貝湯、雞仔豬肚鱉）→ **酒家菜**（**五柳枝**、魷魚螺肉蒜）→ 民間 **總舖師**（`tsóng-phòo-sai`）辦桌。\n  - **1865 安平開港商戰**：英商 **德記洋行**（1867，Tait & Co.）與德商 **東興洋行**（1875 前後，Julius Mannich & Co.）；當時歐美醫藥防腐仰賴樟腦（19 世紀末更因賽璐珞／電影膠捲大爆發），1860 年代末爆發「樟腦戰爭」；英國與澳洲市場買蔗糖，洋商賣入棉織品與鴉片。\n  - **海上視角兩大工程**：**1874 二鯤鯓礮臺（億載金城）**——沈葆楨聘法國工程師 **帛爾陀**（`bó ěr tuó`）設計西式方形四稜堡；**1926 臺南運河**——土木技師 **松本虎太** 設計（1922–1926，3.78 公里），外海大輪船靠搬運船與 **戎克船**（`róng kè chuán`）接駁進城，通航時恭請祀典大天后宮媽祖乘船巡航祈福。\n  - **兌悅門與筑馨居**：府城清代內 8 外 6 共 **14 座城門**中，1835 年西外城 **兌悅門**（`duì` 八卦正西方）是**唯一至今仍每天有人車通行的活古蹟**；渡海商船用澎湖珊瑚礁 **硓𥑮石**（台語 `lóo-kóo-tsio̍h`，國語 `lǎo gǔ shí`）壓艙，卸貨棄置岸邊鋪成 **硓𥑮石街（信義街）**；**筑馨居**（`zhú`）相傳建於 1846 年道光年間（亦有考證光緒年間），老闆 **周榮棠（勇哥）** 跟舅舅學總舖師手藝，修復老街屋端出無菜單台菜與手工豆花。\n- **隨身口訣**：「糖貴才甜阿舍菜，英德洋行搶樟腦；法國稜堡看海口，媽祖搭船開運河；壓艙珊瑚鋪信義，唯一活門對筑馨。」\n- **故事提要小抄**：\n  1. **午餐墊場（府城食府）**：直接用「為什麼台南菜偏甜？」破冰——從糖是古代奢侈品聊到阿舍菜「菊花干貝湯」與總舖師辦桌，客人等一下吃台南菜馬上吃出門道。\n  2. **導覽前＆包船（不搶廖導台詞）**：廖導會帶老街劍獅與樹屋細節，車上跟船上專講「1865 年安平五大洋行搶樟腦蔗糖」，以及船上看 **億載金城四稜堡火網** 與 **1926 年松本虎太開運河、媽祖搭船祈福**。\n  3. **晚餐高潮（筑馨居）**：下車穿過 1835 年兌悅門時，點破「全府城十四座城門只剩這座還能走機車」、腳下踩的石頭其實是古代帆船底的澎湖壓艙石，接著走進勇哥的百年老宅吃辦桌，氛圍直接拉滿。\n\n---\n\n### Ep05｜五條港三郊江湖，與扎根府城一百六十年的長老教會\n- **一句話鉤子**：「大家去神農街拍文青照，其實它古早叫北勢街，是當年搬運工跟中藥材擠到轉不過身的硬派物流碼頭——由三大商會『三郊』當地下政府；更想不到的是，就在這座廟宇最密集的城裡，一八六五年起卻有一群蘇格蘭醫師跟牧師，在這裡留下台灣第一份報紙與長達一百六十年的情分。」\n- **必備關鍵字＆讀音**：\n  - **宮後街＆永樂町鼓茶樓**：全台最短老街僅約 **80 公尺**；1878 年清光緒四年許池丰建「**三進兩過水**」閩南街屋（金物打鐵鋪／印刷廠）；2017 年底由 **十鼓文創**（呼應 Ep03！）減法修復，2018 開幕演出傳統對口曲藝 **答嘴鼓**（`tah-tshuì-kóo`）；順帶一提附近 1913 年起家的日治頂級酒樓 **醉仙閣**。\n  - **五條港與三郊**：1823 台江淤積後人工開鑿五條商用港道（由北至南：**新港墘港、佛頭港、北勢港〔又稱南勢港〕、南河港、安海港**）；**神農街（北勢街）** 為「前店後港」碼頭倉儲街；**三郊**＝**北郊蘇萬利**（務必唸「利」勿唸曆）、**南郊金永順**、**糖郊李勝興**，總部設於水仙宮 **三益堂**，自養義民團、濬港、修城，宛如清代民間自治政府。\n  - **長老教會扎根 160 年**：雖然 17 世紀荷蘭人曾在安平設過教堂，但深入府城民間延續至今超過 160 年的醫療與教育傳統始於 **1865 年 6 月 16 日**——蘇格蘭醫師 **馬雅各**（受英國長老教會派遣）在看西街開醫館，因「挖眼取心」謠言僅 23 天撤旗後，1868 年底重返奠定 **太平境馬雅各紀念教會**。\n  - **巴克禮與第一份報紙**：蘇格蘭牧師 **巴克禮** 居台 60 年，創台南神學院前身；英國長老教會 1885 年創辦 **長榮中學**（首任校長 **余饒理**，巴克禮曾暫代）；同年 **1885 年** 巴克禮組裝馬雅各買的活版印刷機，以白話字發行台灣第一份報紙 **《台灣府城教會報》**（今《台灣教會公報》）。\n  - **1895 年 10 月和平開城**：乙未割台日軍兵臨城下、劉永福離台後城內大亂，據教會史料記載，巴克禮與 **宋忠堅** 牧師深夜高舉據說畫有英國旗記號的紙燈籠、唱著聖詩冒險出城往 **二行庄** 面見日將 **乃木希典**，換來和平入城免於戰火屠城。\n- **隨身口訣**：「最短八十宮後街，十鼓修復答嘴鼓；五條港裡三郊大，蘇萬利設三益堂；看西行醫馬雅各，活版報紙巴克禮，九五秋夜提燈籠，一城香火伴鐘聲。」\n- **故事提要小抄**：\n  1. **午餐墊場（永樂町鼓茶樓）**：先點出 80 公尺宮後街曾是水仙宮往大西門的黃金喉嚨，1878 打鐵鋪三進兩過水老屋在 2017 年又遇上十鼓文創（跟 Day 1 仁德糖廠連成彩蛋），看答嘴鼓前大家就有共鳴。\n  2. **導覽前（不搶神農街屋舍細節）**：幫廖導搭舞台——提醒大家神農街古名「北勢街」前店後港是貨船卸貨碼頭，真正控制全城命脈的是水仙宮「三益堂」裡的三郊（注意北郊是**蘇萬利**）。\n  3. **平安夜特別故事（12/24 晚上或進市區途中講）**：注意**別講「台灣最早聖誕夜」**（荷蘭時代大員已有禮拜），改講「1865 年起馬雅各與巴克禮在廟宇最密集的府城扎根一百六十年」，用 **1895 年十月秋夜巴克禮提燈見乃木希典救了整座台南城** 做高潮，再連結 12/24 平安夜台南廟宇線香與教堂鐘聲並存的獨特溫度。\n\n---\n\n### Ep06｜一雙小腳的洋樓與桂子山起飛的雷虎\n- **一句話鉤子**：「物資最缺的一九五〇年代，西門路巷弄裡竟然改建出一棟四層半洋樓，陽台還偷偷刻了家族姓氏；而城南一座明清墓仔埔小山丘，半世紀內先是日軍零戰王牌基地，戰後又飛出中華民國空軍的雷虎小組。」\n- **必備關鍵字＆讀音**：\n  - **赤崁璽樓（洪東亞大樓）**：1935 年 **洪定根** 在錦町（民生路）開 **東亞製靴工場** 起家；1953 年洪定根、**洪定基** 兄弟買下西門路巷弄舊日式木造平房，**保留原本木構屋架與屋瓦**改建為四樓半（和洋共構：日式木桁架、洋式拱廊、中式八卦窗、早期「化合便所」與磨石子樓梯）。\n  - **孝親傳奇與姓氏密碼（注意標示流傳分寸）**：據老屋與地方流傳，兄弟倆委託知名建築師 **蔡老晒**（`shài`）耗時約七年細心改建、打造僅次林百貨的民間高樓，是為了讓雙腳纏足（裹小腳）的老母親能就近散步去 **臺南大舞台** 看歌仔戲與布袋戲；陽台 **洗石子** 欄杆由上而下嵌有「**洪**」（頂樓）「**東**」（四樓）「**亞**」（三樓）字樣（其中「東亞」尤為醒目）；原稱「赤崁西樓」，後雅化為「赤崁璽樓」（`chì kǎn xǐ lóu`）。\n  - **桂子山與水交社**：桂子山為舊城區罕見天然小丘（明清南郊墓葬地標）；1937 年日軍擴建台南飛行場，以海軍軍官俱樂部名建宿舍稱 **水交社**；**1941 年 10 月 1 日**編成 **台南海軍航空隊**（台南空），配備 **三菱零式戰鬥機（零戰）**，湧現「台南空三羽烏」王牌：**坂井三郎**（`bǎn jǐng`）、**西澤廣義**、**太田敏夫**。\n  - **特攻史實分寸**：水交社是日本海軍航空隊高級軍官宿舍，並非特攻隊專區；西澤廣義末期曾替神風特攻隊護航後戰死，而單眼生還的坂井三郎戰後在《大空的武士》痛批特攻戰術將飛行員當消耗品。\n  - **志開新村與雷虎小組**：戰後由 **中華民國空軍**（第一聯隊）接收，走出數十位空軍將領素稱「將軍村」，1968 年紀念抗戰空戰英雄 **周志開** 一度改名 **志開新村**；**1953 年**於台南基地成立特技小組（1955 正式命名 **雷虎小組**，**1954 空軍節**首度飛上台北天空公開表演）；2004 眷村搬遷搶救保存，2019 年底成立 **水交社文化園區**。\n- **隨身口訣**：「鞋王兄弟改洋樓，洗石欄杆洪東亞；就近陪母看大戲，赤崁西樓變璽樓；桂子山下水交社，零戰三羽到雷虎。」\n- **故事提要小抄**：\n  1. **午餐（赤崁璽樓）**：進巷子前先預告「看陽台密碼」——抬頭找三樓到頂樓的「亞、東、洪」洗石子字樣，再講皮鞋富商洪定根兄弟留著舊日式木屋架、體貼纏足母親就近去臺南大舞台看戲的溫柔心意（記得補一句「據地方與老屋流傳」）。\n  2. **下午壓軸（水交社文化園區）**：走進黑瓦日式官舍時，講清楚這裡經歷了「日本海軍零戰王牌（坂井三郎反思戰爭）」與「中華民國空軍將軍村（周志開、雷虎小組 1953 成立、1954 首度台北飛行）」，最後登高看一眼桂子山與台南機場方向，為四天深旅收尾。\n"}};
+    const IS_PRIVATE = true;
+    const ANALYTICS_URL = (PODCAST_DATA.channel && PODCAST_DATA.channel.analytics_url) || '';
+
+    let lastTrackedViewKey = '';
+    let lastTrackedPlayKey = '';
+
+    function trackEvent(eventType, extra = {}) {
+      try {
+        if (!ANALYTICS_URL) return;
+        if (window.location.protocol === 'file:' && !window.location.search.includes('track_local=1')) return;
+        const payload = JSON.stringify({
+          event: eventType,
+          is_private: IS_PRIVATE,
+          referrer: document.referrer || '',
+          ...extra,
+        });
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+          navigator.sendBeacon(ANALYTICS_URL, blob);
+        } else {
+          fetch(ANALYTICS_URL, {
+            method: 'POST',
+            mode: 'cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: payload,
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function trackEpisodePlay(ep, mode) {
+      if (!ep) return;
+      const playKey = `${ep.series_id}|${ep.release_filename}|${mode}`;
+      if (lastTrackedPlayKey === playKey) return;
+      lastTrackedPlayKey = playKey;
+      trackEvent('episode_play', {
+        series_id: ep.series_id || '',
+        series_title: ep.series_title || '',
+        episode_id: ep.release_filename || ep.filename || '',
+        episode_title: ep.title || '',
+        media_mode: mode || 'audio',
+      });
+    }
+
+    let activeSeriesId = 'home'; // 'home' or series_id ('cave02', 'cave01')
+    let currentPlayingEp = null;
+    let isPlaying = false;
+    let activeMediaMode = 'audio'; // 'audio' or 'video'
+    let userTouchedSubs = false;
+    let currentVideoUrl = '';
+    let currentAudioUrl = '';
+
+    const audio = document.getElementById('audioElement');
+    const video = document.getElementById('videoElement');
+    const videoTheater = document.getElementById('videoTheater');
+    const videoTheaterTitle = document.getElementById('videoTheaterTitle');
+    const videoTheaterChapters = document.getElementById('videoTheaterChapters');
+    const videoSubtitleToggleBtn = document.getElementById('videoSubtitleToggleBtn');
+    const videoSpeedBtn = document.getElementById('videoSpeedBtn');
+    const modeSwitchBarBtn = document.getElementById('modeSwitchBarBtn');
+    const playBtn = document.getElementById('playBtn');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const playerThumb = document.getElementById('playerThumb');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalDurationEl = document.getElementById('totalDuration');
+    const progressFill = document.getElementById('progressFill');
+    const speedBtn = document.getElementById('speedBtn');
+
+    const speeds = [1.0, 1.25, 1.5, 2.0];
+    let currentSpeedIdx = 0;
+
+    const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:block;margin-left:2px;"><polygon points="6,4 20,12 6,20"/></svg>';
+    const SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:block;"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>';
+    const SVG_PLAY_LG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:block;margin-left:2px;"><polygon points="6,4 20,12 6,20"/></svg>';
+    const SVG_PAUSE_LG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:block;"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>';
+
+    function parseLocationHash() {
+      const raw = window.location.hash.replace(/^#/, '').trim();
+      if (!raw || raw === 'home') return { seriesId: 'home', epNum: null };
+      let seriesId = raw;
+      let epNum = null;
+      const slashMatch = raw.match(/^([^/&?]+)\/ep0*([0-9]+)$/i);
+      const paramMatch = raw.match(/^([^/&?]+)[&?]ep=0*([0-9]+)$/i);
+      if (slashMatch) {
+        seriesId = slashMatch[1];
+        epNum = parseInt(slashMatch[2], 10);
+      } else if (paramMatch) {
+        seriesId = paramMatch[1];
+        epNum = parseInt(paramMatch[2], 10);
+      }
+      return { seriesId, epNum };
+    }
+
+    function openDeepLinkedEpisode(seriesId, epNum) {
+      if (!epNum) return;
+      const ep = PODCAST_DATA.episodes.find(e => e.series_id === seriesId && e.episode === epNum);
+      if (!ep) return;
+      if (ep.has_video) {
+        loadAndPlayVideo(ep, 0, false);
+        if (videoTheater) {
+          setTimeout(() => videoTheater.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+      } else {
+        const detailsEl = document.getElementById(`details-${ep.release_filename}`);
+        const cardEl = document.getElementById(`card-${ep.release_filename}`);
+        if (detailsEl && !detailsEl.classList.contains('show')) {
+          detailsEl.classList.add('show');
+          const btn = cardEl ? cardEl.querySelector('.ep-toggle-btn') : null;
+          if (btn) btn.textContent = '收合 ▴';
+        }
+        if (cardEl) {
+          setTimeout(() => cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+        }
+        loadAudioEpisode(ep, 0, false);
+      }
+    }
+
+    function init() {
+      if (IS_PRIVATE && PODCAST_DATA.series.length > 0) {
+        activeSeriesId = PODCAST_DATA.series[0].id;
+        renderView();
+        return;
+      }
+      const { seriesId, epNum } = parseLocationHash();
+      if (seriesId && PODCAST_DATA.series.some(s => s.id === seriesId)) {
+        activeSeriesId = seriesId;
+      } else {
+        activeSeriesId = 'home';
+      }
+
+      renderSeriesCards();
+      renderView();
+      if (activeSeriesId !== 'home' && epNum) {
+        openDeepLinkedEpisode(activeSeriesId, epNum);
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (IS_PRIVATE) return;
+      const { seriesId, epNum } = parseLocationHash();
+      const targetSeries = (seriesId && PODCAST_DATA.series.some(s => s.id === seriesId)) ? seriesId : 'home';
+      if (activeSeriesId !== targetSeries) {
+        if (activeMediaMode === 'video') closeVideoTheater();
+        activeSeriesId = targetSeries;
+        renderView();
+      }
+      if (activeSeriesId !== 'home' && epNum) {
+        openDeepLinkedEpisode(activeSeriesId, epNum);
+      }
+    });
+
+    function selectSeries(seriesId) {
+      if (IS_PRIVATE) return;
+      if (activeSeriesId !== seriesId && activeMediaMode === 'video') {
+        closeVideoTheater();
+      }
+      activeSeriesId = seriesId;
+      if (seriesId === 'home') {
+        history.pushState(null, '', window.location.pathname);
+      } else {
+        window.location.hash = seriesId;
+      }
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSeriesDesc(sId, evt) {
+      if (evt) evt.stopPropagation();
+      const descEl = document.getElementById(`series-desc-${sId}`);
+      const btn = document.getElementById(`series-toggle-btn-${sId}`);
+      if (!descEl || !btn) return;
+
+      if (descEl.classList.contains('show')) {
+        descEl.classList.remove('show');
+        btn.innerHTML = '簡介 ▾';
+      } else {
+        descEl.classList.add('show');
+        btn.innerHTML = '收合 ▴';
+      }
+    }
+
+    function toggleHeroDesc() {
+      const descEl = document.getElementById('heroDesc');
+      const btn = document.getElementById('heroDescToggleBtn');
+      if (!descEl || !btn) return;
+
+      if (descEl.classList.contains('show')) {
+        descEl.classList.remove('show');
+        btn.innerHTML = '簡介 ▾';
+      } else {
+        descEl.classList.add('show');
+        btn.innerHTML = '收合 ▴';
+      }
+    }
+
+    // Render Full-width Series Cards (sorted newest to oldest by season_num descending)
+    function renderSeriesCards() {
+      const grid = document.getElementById('seriesCardsGrid');
+      const sortedSeries = [...PODCAST_DATA.series].sort((a, b) => (b.season_num || 0) - (a.season_num || 0));
+
+      grid.innerHTML = sortedSeries.map(s => {
+        const sEps = PODCAST_DATA.episodes.filter(e => e.series_id === s.id);
+        const totalSec = sEps.reduce((acc, cur) => acc + (cur.duration_sec || 0), 0);
+        const durHours = Math.round(totalSec / 3600 * 10) / 10;
+        const durText = durHours >= 1 ? `${durHours} 小時` : `${Math.round(totalSec/60)} 分鐘`;
+        const hasVideo = sEps.some(e => e.has_video);
+
+        return `
+          <div class="series-promo-card" id="series-card-${s.id}" onclick="selectSeries('${s.id}')">
+            <img src="assets/${s.cover_dst_name}" alt="${s.title}" class="series-promo-cover">
+            <div class="series-promo-body">
+              <div class="series-card-top-row">
+                <div class="series-title-group">
+                  <span class="series-promo-cave">${s.cave_number}</span>${hasVideo ? '<span class="media-badge-video">🎬 影音導覽</span>' : ''}
+                  <div class="series-promo-title">${s.title}</div>
+                </div>
+                <button class="series-toggle-btn" id="series-toggle-btn-${s.id}" onclick="toggleSeriesDesc('${s.id}', event)">
+                  簡介 ▾
+                </button>
+              </div>
+
+              <!-- Collapsible description (closed by default) -->
+              <div class="series-promo-desc" id="series-desc-${s.id}" onclick="event.stopPropagation()">
+                ${s.description || '探索深度人文歷史與文化專題。'}
+              </div>
+
+              <!-- Stats -->
+              <div class="series-promo-footer">
+                <span class="series-promo-stat">集數：<b>${sEps.length} 集</b></span>
+                <span class="series-promo-stat">時長：<b>${durText}</b></span>
+                <span class="series-promo-stat">狀態：<b>${s.status}</b></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderView() {
+      const overviewSec = document.getElementById('seriesOverviewSection');
+      const heroBanner = document.getElementById('seriesHeroBanner');
+      const epList = document.getElementById('episodesList');
+      const headerSeriesBtn = document.getElementById('headerSeriesFeedBtn');
+
+      if (activeSeriesId === 'home') {
+        // Landing Mode: Only show Series Cards Stack
+        overviewSec.style.display = 'block';
+        heroBanner.style.display = 'none';
+        if (videoTheater) videoTheater.style.display = 'none';
+        epList.style.display = 'none';
+        headerSeriesBtn.style.display = 'none';
+        if (lastTrackedViewKey !== 'home') {
+          lastTrackedViewKey = 'home';
+          trackEvent('page_view', { series_id: 'home', series_title: '首頁' });
+        }
+      } else {
+        // Series Mode: Show Hero, Resources, and Episodes of that specific series
+        overviewSec.style.display = 'none';
+        heroBanner.style.display = 'flex';
+        epList.style.display = 'flex';
+        headerSeriesBtn.style.display = IS_PRIVATE ? 'none' : 'inline-flex';
+        if (videoTheater) {
+          const showTheater = (activeMediaMode === 'video' && currentPlayingEp && currentPlayingEp.series_id === activeSeriesId);
+          videoTheater.style.display = showTheater ? 'block' : 'none';
+        }
+
+        const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
+        if (curSeries) {
+          if (lastTrackedViewKey !== curSeries.id) {
+            lastTrackedViewKey = curSeries.id;
+            trackEvent('series_open', {
+              series_id: curSeries.id,
+              series_title: curSeries.title || curSeries.id,
+            });
+          }
+          document.getElementById('heroCoverImg').src = curSeries.cover_url || `assets/${curSeries.cover_dst_name}`;
+          document.getElementById('heroCaveTag').textContent = curSeries.cave_number;
+          document.getElementById('heroTitle').textContent = curSeries.title;
+          const heroDescEl = document.getElementById('heroDesc');
+          const heroToggleBtn = document.getElementById('heroDescToggleBtn');
+          heroDescEl.textContent = curSeries.description || '';
+          heroDescEl.classList.remove('show');
+          if (heroToggleBtn) heroToggleBtn.innerHTML = '簡介 ▾';
+
+          const sEps = PODCAST_DATA.episodes.filter(e => e.series_id === curSeries.id);
+          const totalSec = sEps.reduce((acc, cur) => acc + (cur.duration_sec || 0), 0);
+          const durHours = Math.round(totalSec / 3600 * 10) / 10;
+          const durText = durHours >= 1 ? `${durHours} 小時` : `${Math.round(totalSec/60)} 分鐘`;
+
+          document.getElementById('heroStatCount').textContent = `${sEps.length} 集`;
+          document.getElementById('heroStatDur').textContent = durText;
+          document.getElementById('heroStatStatus').textContent = curSeries.status;
+
+          renderSeriesResources(curSeries.id);
+
+          // In dedicated series view, order sequentially 1..N
+          const seriesEps = [...sEps].sort((a, b) => a.episode - b.episode);
+          renderEpisodesList(seriesEps);
+        }
+      }
+    }
+
+    function renderSeriesResources(seriesId) {
+      const box = document.getElementById('seriesResourcesBox');
+      const wrap = document.getElementById('resourcesPillsWrap');
+      const docs = (PODCAST_DATA.ref_docs_list || []).filter(d => d.series_id === seriesId);
+
+      if (docs.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      wrap.innerHTML = docs.map(doc => {
+        const safeTitle = String(doc.title || '').replace(/'/g, "\'");
+        if (doc.is_pdf) {
+          return `<a href="${doc.url}" target="_blank" class="resource-pill" title="查看 PDF 文件" onclick="trackDocClick('${doc.id}', '${safeTitle}')">📄 ${doc.title}</a>`;
+        } else if (doc.is_download) {
+          return `<a href="${doc.url}" download class="resource-pill" title="下載文件" onclick="trackDocClick('${doc.id}', '${safeTitle}')">📝 ${doc.title}</a>`;
+        } else {
+          return `<button class="resource-pill" onclick="openDocModal('${doc.id}', '${safeTitle}')">📑 ${doc.title}</button>`;
+        }
+      }).join('');
+    }
+
+    function renderEpisodesList(episodes) {
+      const list = document.getElementById('episodesList');
+      list.innerHTML = episodes.map(ep => {
+        const isCurrentPlaying = (currentPlayingEp && currentPlayingEp.release_filename === ep.release_filename);
+        const chTitle = ep.has_video ? '📑 本集章節時間軸（點擊直接跳轉觀看）' : '📑 本集章節時間軸（點擊直接跳轉收聽）';
+        return `
+          <div class="episode-card ${isCurrentPlaying ? 'is-playing' : ''}" id="card-${ep.release_filename}">
+            <div class="ep-header">
+              <div class="ep-main-info" onclick="handleEpisodeClick('${ep.release_filename}')">
+                <div class="ep-play-col">
+                  <div class="ep-play-btn" id="play-btn-${ep.release_filename}">
+                    ${(isCurrentPlaying && isPlaying) ? SVG_PAUSE : SVG_PLAY}
+                  </div>
+                  <div class="ep-duration-tag">${ep.duration_fmt}</div>
+                </div>
+                <div class="ep-text-block">
+                  <div class="ep-title-row">
+                    <div class="ep-title">${ep.title}</div>
+                    ${ep.has_video ? '<span class="ep-video-badge">🎬 影片</span>' : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="ep-actions-col">
+                ${ep.has_video ? `<button class="ep-audio-btn" onclick="playEpisodeAudioOnly('${ep.release_filename}', event)" title="純音訊收聽">🎧 純音訊</button>` : ''}
+                <button class="ep-toggle-btn" onclick="toggleDetails('${ep.release_filename}', event)">
+                  展開 ▾
+                </button>
+              </div>
+            </div>
+
+            <div class="ep-details" id="details-${ep.release_filename}">
+              <div class="ep-summary-text">${ep.summary}</div>
+              ${ep.chapters && ep.chapters.length > 0 ? `
+                <div class="chapters-title">${chTitle}</div>
+                <div class="chapters-grid">
+                  ${ep.chapters.map(ch => `
+                    <div class="chapter-pill" onclick="jumpToChapter('${ep.release_filename}', ${ch.start})">
+                      <span class="chapter-time">${ch.start_fmt}</span>
+                      <span class="chapter-name" title="${ch.title}">${ch.title}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDetails(relFname, evt) {
+      if (evt) evt.stopPropagation();
+      const el = document.getElementById(`details-${relFname}`);
+      const btn = evt.currentTarget;
+      if (el.classList.contains('show')) {
+        el.classList.remove('show');
+        btn.textContent = '展開 ▾';
+      } else {
+        el.classList.add('show');
+        btn.textContent = '收合 ▴';
+        const ep = PODCAST_DATA.episodes.find(e => e.release_filename === relFname);
+        if (ep) {
+          trackEvent('episode_expand', {
+            series_id: ep.series_id || '',
+            series_title: ep.series_title || '',
+            episode_id: ep.release_filename || ep.filename || '',
+            episode_title: ep.title || '',
+          });
+        }
+      }
+    }
+
+    function getActiveMedia() {
+      return activeMediaMode === 'video' ? video : audio;
+    }
+
+    function seekMedia(mediaEl, targetSec) {
+      const t = Math.max(0, Number(targetSec) || 0);
+      if (mediaEl.readyState >= 1) {
+        mediaEl.currentTime = t;
+      } else if (t > 0) {
+        mediaEl.addEventListener('loadedmetadata', () => {
+          mediaEl.currentTime = t;
+        }, { once: true });
+      }
+    }
+
+    function updateModeSwitchBar() {
+      if (!modeSwitchBarBtn) return;
+      if (currentPlayingEp && currentPlayingEp.has_video) {
+        modeSwitchBarBtn.style.display = 'inline-block';
+        if (activeMediaMode === 'video') {
+          modeSwitchBarBtn.textContent = '🎧 純音訊';
+          modeSwitchBarBtn.title = '切換為純音訊背景播放';
+        } else {
+          modeSwitchBarBtn.textContent = '🎬 看影片';
+          modeSwitchBarBtn.title = '切換為影片模式';
+        }
+      } else {
+        modeSwitchBarBtn.style.display = 'none';
+      }
+    }
+
+    function syncSubtitleToggleUI() {
+      if (!videoSubtitleToggleBtn) return;
+      if (!currentPlayingEp || !currentPlayingEp.subtitle_url) {
+        videoSubtitleToggleBtn.style.display = 'none';
+        return;
+      }
+      videoSubtitleToggleBtn.style.display = 'inline-flex';
+      let anyShowing = false;
+      if (video && video.textTracks) {
+        for (let i = 0; i < video.textTracks.length; i++) {
+          if (video.textTracks[i].mode === 'showing') {
+            anyShowing = true;
+            break;
+          }
+        }
+      }
+      videoSubtitleToggleBtn.textContent = anyShowing ? 'CC 字幕：開' : 'CC 字幕：關';
+      videoSubtitleToggleBtn.classList.toggle('active', anyShowing);
+    }
+
+    function disableAllVideoSubtitles() {
+      if (!video || !video.textTracks) return;
+      for (let i = 0; i < video.textTracks.length; i++) {
+        video.textTracks[i].mode = 'disabled';
+      }
+      syncSubtitleToggleUI();
+    }
+
+    function toggleVideoSubtitles() {
+      if (!video || !video.textTracks) return;
+      userTouchedSubs = true;
+      let anyShowing = false;
+      for (let i = 0; i < video.textTracks.length; i++) {
+        if (video.textTracks[i].mode === 'showing') {
+          anyShowing = true;
+          break;
+        }
+      }
+      for (let i = 0; i < video.textTracks.length; i++) {
+        video.textTracks[i].mode = 'disabled';
+      }
+      if (!anyShowing) {
+        let preferredIdx = -1;
+        for (let i = 0; i < video.textTracks.length; i++) {
+          const t = video.textTracks[i];
+          if (t.label === '繁體中文' || t.language === 'zh-TW') {
+            preferredIdx = i;
+            break;
+          }
+        }
+        if (preferredIdx === -1 && video.textTracks.length > 0) preferredIdx = 0;
+        if (preferredIdx !== -1) {
+          video.textTracks[preferredIdx].mode = 'showing';
+        }
+      }
+      syncSubtitleToggleUI();
+    }
+
+    function updateActiveTheaterChapter(timeSec) {
+      if (!videoTheaterChapters || !currentPlayingEp || !currentPlayingEp.chapters) return;
+      const pills = videoTheaterChapters.querySelectorAll('.chapter-pill');
+      let activeIdx = -1;
+      for (let i = 0; i < currentPlayingEp.chapters.length; i++) {
+        if (timeSec >= currentPlayingEp.chapters[i].start) activeIdx = i;
+      }
+      pills.forEach((p, idx) => p.classList.toggle('active-chapter', idx === activeIdx));
+    }
+
+    function handleEpisodeClick(relFname) {
+      const ep = PODCAST_DATA.episodes.find(e => e.release_filename === relFname);
+      if (!ep) return;
+
+      if (ep.has_video) {
+        if (currentPlayingEp && currentPlayingEp.release_filename === relFname && activeMediaMode === 'video' && currentVideoUrl === ep.video_url) {
+          if (videoTheater && videoTheater.style.display === 'none') {
+            videoTheater.style.display = 'block';
+          }
+          togglePlay();
+        } else {
+          loadAndPlayVideo(ep, 0, true);
+        }
+      } else {
+        if (currentPlayingEp && currentPlayingEp.release_filename === relFname && activeMediaMode === 'audio' && currentAudioUrl) {
+          togglePlay();
+        } else {
+          loadAudioEpisode(ep, 0, true);
+        }
+      }
+    }
+
+    function playEpisodeAudioOnly(relFname, evt) {
+      if (evt) evt.stopPropagation();
+      const ep = PODCAST_DATA.episodes.find(e => e.release_filename === relFname);
+      if (!ep) return;
+      if (currentPlayingEp && currentPlayingEp.release_filename === relFname && activeMediaMode === 'audio' && currentAudioUrl) {
+        togglePlay();
+      } else {
+        loadAudioEpisode(ep, 0, true);
+      }
+    }
+
+    function loadAndPlayVideo(ep, startTime = 0, autoPlay = true) {
+      if (!ep || !ep.has_video || !ep.video_url) {
+        loadAudioEpisode(ep, startTime, autoPlay);
+        return;
+      }
+      if (!audio.paused) audio.pause();
+
+      activeMediaMode = 'video';
+      currentPlayingEp = ep;
+
+      if (videoTheaterTitle) videoTheaterTitle.textContent = ep.title;
+      if (videoTheater && activeSeriesId === ep.series_id) {
+        videoTheater.style.display = 'block';
+      }
+
+      if (videoTheaterChapters) {
+        if (ep.chapters && ep.chapters.length > 0) {
+          videoTheaterChapters.style.display = 'block';
+          videoTheaterChapters.innerHTML = `
+            <div class="chapters-title">📑 本集章節時間軸（點擊跳轉影片片段）</div>
+            <div class="chapters-grid">
+              ${ep.chapters.map((ch, i) => `
+                <div class="chapter-pill" data-ch-idx="${i}" onclick="jumpToChapter('${ep.release_filename}', ${ch.start})">
+                  <span class="chapter-time">${ch.start_fmt}</span>
+                  <span class="chapter-name" title="${ch.title}">${ch.title}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          videoTheaterChapters.style.display = 'none';
+          videoTheaterChapters.innerHTML = '';
+        }
+      }
+
+      playerTitle.textContent = ep.title;
+      playerArtist.textContent = `${ep.cave_number}・${ep.series_title}`;
+      playerThumb.src = ep.cover_image;
+      updateModeSwitchBar();
+
+      if (currentVideoUrl !== ep.video_url) {
+        userTouchedSubs = false;
+        video.querySelectorAll('track').forEach(t => t.remove());
+        currentVideoUrl = ep.video_url;
+        video.poster = ep.cover_image || '';
+        video.src = ep.video_url;
+
+        if (ep.subtitle_url) {
+          const tr = document.createElement('track');
+          tr.kind = 'subtitles';
+          tr.label = '繁體中文';
+          tr.srclang = 'zh-TW';
+          tr.src = ep.subtitle_url;
+          tr.default = false;
+          video.appendChild(tr);
+        }
+        disableAllVideoSubtitles();
+        progressFill.style.width = '0%';
+        currentTimeEl.textContent = formatSec(startTime || 0);
+        totalDurationEl.textContent = ep.duration_fmt || '00:00';
+      } else {
+        if (!userTouchedSubs) disableAllVideoSubtitles();
+        else syncSubtitleToggleUI();
+      }
+
+      video.playbackRate = speeds[currentSpeedIdx];
+      if (startTime > 0 || video.readyState >= 1) {
+        seekMedia(video, startTime);
+      }
+      updateActiveTheaterChapter(startTime || 0);
+
+      if (autoPlay) {
+        updateAllCardPlayStates(true);
+        updatePlayIcons(true);
+        video.play().then(() => {
+          isPlaying = true;
+          updatePlayIcons(true);
+          updateAllCardPlayStates(true);
+        }).catch(e => {
+          isPlaying = false;
+          updatePlayIcons(false);
+          updateAllCardPlayStates(false);
+          console.log('Video playback error: ', e);
+        });
+      } else {
+        isPlaying = false;
+        updatePlayIcons(false);
+        updateAllCardPlayStates(false);
+      }
+    }
+
+    function loadAudioEpisode(ep, startTime = 0, autoPlay = true) {
+      if (!ep) return;
+      if (video && !video.paused) video.pause();
+      if (videoTheater) videoTheater.style.display = 'none';
+
+      activeMediaMode = 'audio';
+      currentPlayingEp = ep;
+
+      const targetAudioSrc = ep.audio_src || ep.audio_url;
+      playerTitle.textContent = ep.title;
+      playerArtist.textContent = `${ep.cave_number}・${ep.series_title}`;
+      playerThumb.src = ep.cover_image;
+      updateModeSwitchBar();
+
+      if (currentAudioUrl !== targetAudioSrc) {
+        currentAudioUrl = targetAudioSrc;
+        audio.src = targetAudioSrc;
+        progressFill.style.width = '0%';
+        currentTimeEl.textContent = formatSec(startTime || 0);
+        totalDurationEl.textContent = ep.duration_fmt || '00:00';
+      }
+
+      audio.playbackRate = speeds[currentSpeedIdx];
+      if (startTime > 0 || audio.readyState >= 1) {
+        seekMedia(audio, startTime);
+      }
+
+      if (autoPlay) {
+        updateAllCardPlayStates(true);
+        updatePlayIcons(true);
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayIcons(true);
+          updateAllCardPlayStates(true);
+        }).catch(e => {
+          isPlaying = false;
+          updatePlayIcons(false);
+          updateAllCardPlayStates(false);
+          console.log('Audio playback error: ', e);
+        });
+      } else {
+        isPlaying = false;
+        updatePlayIcons(false);
+        updateAllCardPlayStates(false);
+      }
+    }
+
+    function loadAndPlayEpisode(ep) {
+      loadAudioEpisode(ep, 0, true);
+    }
+
+    function switchToAudioMode() {
+      if (!currentPlayingEp) return;
+      const resumeTime = (activeMediaMode === 'video' && !isNaN(video.currentTime)) ? video.currentTime : 0;
+      const shouldPlay = activeMediaMode === 'video' ? !video.paused : isPlaying;
+      loadAudioEpisode(currentPlayingEp, resumeTime, shouldPlay);
+    }
+
+    function switchToVideoMode() {
+      if (!currentPlayingEp || !currentPlayingEp.has_video) return;
+      const resumeTime = (activeMediaMode === 'audio' && !isNaN(audio.currentTime)) ? audio.currentTime : 0;
+      const shouldPlay = activeMediaMode === 'audio' ? !audio.paused : isPlaying;
+      if (activeSeriesId !== currentPlayingEp.series_id && !IS_PRIVATE) {
+        activeSeriesId = currentPlayingEp.series_id;
+        window.location.hash = currentPlayingEp.series_id;
+        renderView();
+      }
+      loadAndPlayVideo(currentPlayingEp, resumeTime, shouldPlay);
+    }
+
+    function toggleMediaMode() {
+      if (activeMediaMode === 'video') {
+        switchToAudioMode();
+      } else {
+        switchToVideoMode();
+      }
+    }
+
+    function closeVideoTheater() {
+      if (video && !video.paused) video.pause();
+      if (videoTheater) videoTheater.style.display = 'none';
+      if (activeMediaMode === 'video' && currentPlayingEp) {
+        const resumeTime = !isNaN(video.currentTime) ? video.currentTime : 0;
+        loadAudioEpisode(currentPlayingEp, resumeTime, false);
+      } else {
+        isPlaying = false;
+        updatePlayIcons(false);
+        updateAllCardPlayStates(false);
+        updateModeSwitchBar();
+      }
+    }
+
+    function jumpToChapter(relFname, timestamp) {
+      const ep = PODCAST_DATA.episodes.find(e => e.release_filename === relFname);
+      if (!ep) return;
+
+      if (ep.has_video) {
+        if (currentPlayingEp && currentPlayingEp.release_filename === relFname && activeMediaMode === 'audio') {
+          loadAudioEpisode(ep, timestamp, true);
+        } else {
+          loadAndPlayVideo(ep, timestamp, true);
+        }
+      } else {
+        loadAudioEpisode(ep, timestamp, true);
+      }
+    }
+
+    function togglePlay() {
+      if (!currentPlayingEp) {
+        const pool = (activeSeriesId !== 'home')
+          ? PODCAST_DATA.episodes.filter(e => e.series_id === activeSeriesId).sort((a, b) => a.episode - b.episode)
+          : PODCAST_DATA.episodes;
+        if (pool.length > 0) {
+          if (pool[0].has_video) loadAndPlayVideo(pool[0], 0, true);
+          else loadAudioEpisode(pool[0], 0, true);
+        }
+        return;
+      }
+      const media = getActiveMedia();
+      if (media.paused) {
+        if (activeMediaMode === 'video' && videoTheater && activeSeriesId === currentPlayingEp.series_id) {
+          videoTheater.style.display = 'block';
+        }
+        media.play().then(() => {
+          isPlaying = true;
+          updatePlayIcons(true);
+          updateAllCardPlayStates(true);
+        }).catch(e => console.log('Playback error: ', e));
+      } else {
+        media.pause();
+        isPlaying = false;
+        updatePlayIcons(false);
+        updateAllCardPlayStates(false);
+      }
+    }
+
+    function updatePlayIcons(playing) {
+      playBtn.innerHTML = playing ? SVG_PAUSE_LG : SVG_PLAY_LG;
+    }
+
+    function updateAllCardPlayStates(playing) {
+      document.querySelectorAll('.episode-card').forEach(c => {
+        c.classList.remove('is-playing');
+      });
+      if (currentPlayingEp) {
+        const activeCard = document.getElementById(`card-${currentPlayingEp.release_filename}`);
+        if (activeCard) {
+          activeCard.classList.add('is-playing');
+          const btn = document.getElementById(`play-btn-${currentPlayingEp.release_filename}`);
+          if (btn) btn.innerHTML = playing ? SVG_PAUSE : SVG_PLAY;
+        }
+      }
+    }
+
+    function playAdjacent(delta) {
+      if (!currentPlayingEp) return;
+      const seriesEps = PODCAST_DATA.episodes
+        .filter(e => e.series_id === currentPlayingEp.series_id)
+        .sort((a, b) => a.episode - b.episode);
+      const idx = seriesEps.findIndex(e => e.release_filename === currentPlayingEp.release_filename);
+      const target = seriesEps[idx + delta];
+      if (!target) return;
+      if (activeMediaMode === 'video' && target.has_video) {
+        loadAndPlayVideo(target, 0, true);
+      } else if (activeMediaMode === 'audio') {
+        loadAudioEpisode(target, 0, true);
+      } else if (target.has_video) {
+        loadAndPlayVideo(target, 0, true);
+      } else {
+        loadAudioEpisode(target, 0, true);
+      }
+    }
+
+    function playNext() {
+      playAdjacent(1);
+    }
+
+    function playPrev() {
+      playAdjacent(-1);
+    }
+
+    function skipTime(delta) {
+      const media = getActiveMedia();
+      if (!media || !media.src) return;
+      const dur = isNaN(media.duration) ? Infinity : media.duration;
+      media.currentTime = Math.max(0, Math.min(dur, media.currentTime + delta));
+    }
+
+    function seek(e) {
+      const media = getActiveMedia();
+      if (!media || isNaN(media.duration) || media.duration <= 0) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      media.currentTime = pos * media.duration;
+    }
+
+    function cycleSpeed() {
+      currentSpeedIdx = (currentSpeedIdx + 1) % speeds.length;
+      const spd = speeds[currentSpeedIdx];
+      audio.playbackRate = spd;
+      if (video) video.playbackRate = spd;
+      const label = `${spd.toFixed(1)}x`;
+      speedBtn.textContent = label;
+      if (videoSpeedBtn) videoSpeedBtn.textContent = label;
+    }
+
+    // Audio Event Listeners
+    audio.addEventListener('timeupdate', () => {
+      if (activeMediaMode !== 'audio') return;
+      if (!isNaN(audio.duration) && audio.duration > 0) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressFill.style.width = percent + '%';
+        currentTimeEl.textContent = formatSec(audio.currentTime);
+        totalDurationEl.textContent = formatSec(audio.duration);
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      if (activeMediaMode !== 'audio') return;
+      isPlaying = true;
+      updatePlayIcons(true);
+      updateAllCardPlayStates(true);
+      trackEpisodePlay(currentPlayingEp, 'audio');
+    });
+
+    audio.addEventListener('pause', () => {
+      if (activeMediaMode !== 'audio') return;
+      isPlaying = false;
+      updatePlayIcons(false);
+      updateAllCardPlayStates(false);
+    });
+
+    audio.addEventListener('ended', () => {
+      if (activeMediaMode !== 'audio') return;
+      playNext();
+    });
+
+    // Video Event Listeners
+    if (video) {
+      if (video.textTracks) {
+        video.textTracks.addEventListener('addtrack', () => {
+          if (!userTouchedSubs) disableAllVideoSubtitles();
+          else syncSubtitleToggleUI();
+        });
+        video.textTracks.addEventListener('change', () => {
+          syncSubtitleToggleUI();
+        });
+      }
+
+      video.addEventListener('loadedmetadata', () => {
+        if (!userTouchedSubs) disableAllVideoSubtitles();
+        if (activeMediaMode === 'video' && !isNaN(video.duration)) {
+          totalDurationEl.textContent = formatSec(video.duration);
+        }
+      });
+
+      video.addEventListener('timeupdate', () => {
+        if (activeMediaMode !== 'video') return;
+        if (!isNaN(video.duration) && video.duration > 0) {
+          const percent = (video.currentTime / video.duration) * 100;
+          progressFill.style.width = percent + '%';
+          currentTimeEl.textContent = formatSec(video.currentTime);
+          totalDurationEl.textContent = formatSec(video.duration);
+        }
+        updateActiveTheaterChapter(video.currentTime);
+      });
+
+      video.addEventListener('play', () => {
+        if (activeMediaMode !== 'video') return;
+        isPlaying = true;
+        updatePlayIcons(true);
+        updateAllCardPlayStates(true);
+        trackEpisodePlay(currentPlayingEp, 'video');
+      });
+
+      video.addEventListener('pause', () => {
+        if (activeMediaMode !== 'video') return;
+        isPlaying = false;
+        updatePlayIcons(false);
+        updateAllCardPlayStates(false);
+      });
+
+      video.addEventListener('ended', () => {
+        if (activeMediaMode !== 'video') return;
+        playNext();
+      });
+    }
+
+    function formatSec(sec) {
+      if (isNaN(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function openSubscribeModal(type) {
+      const modal = document.getElementById('subscribeModal');
+      const input = document.getElementById('modalFeedInput');
+      const title = document.getElementById('subscribeModalTitle');
+      const desc = document.getElementById('subscribeModalDesc');
+
+      let feedName = 'feed.xml';
+      if (type === 'all' || type === 'home') {
+        title.textContent = '訂閱《兔子洞筆記》全頻道';
+        desc.textContent = '包含所有洞窟系列更新的 Master RSS 訂閱源。';
+        feedName = 'feed.xml';
+      } else {
+        const curSeries = PODCAST_DATA.series.find(s => s.id === type);
+        title.textContent = `訂閱專題：${curSeries ? curSeries.title : ''}`;
+        desc.textContent = `僅訂閱${curSeries ? curSeries.cave_number : ''}獨立專題 RSS。`;
+        feedName = `feed_${type}.xml`;
+      }
+
+      const fullUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1) + feedName;
+      input.value = fullUrl;
+      modal.classList.add('active');
+    }
+
+    function openCurrentSeriesFeed() {
+      if (activeSeriesId && activeSeriesId !== 'home') {
+        openSubscribeModal(activeSeriesId);
+      } else {
+        openSubscribeModal('all');
+      }
+    }
+
+    function trackDocClick(docId, docTitle) {
+      const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
+      trackEvent('doc_open', {
+        series_id: curSeries ? curSeries.id : activeSeriesId,
+        series_title: curSeries ? curSeries.title : '',
+        episode_id: docId || '',
+        episode_title: docTitle || '',
+      });
+    }
+
+    function openDocModal(docId, docTitle) {
+      const modal = document.getElementById('resourceModal');
+      const title = document.getElementById('resourceModalTitle');
+      const box = document.getElementById('resourceModalContent');
+
+      title.textContent = `📑 ${docTitle}`;
+      box.textContent = PODCAST_DATA.series_docs_content[docId] || '尚無文檔內容。';
+      modal.classList.add('active');
+      trackDocClick(docId, docTitle);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function copyModalFeed() {
+      const input = document.getElementById('modalFeedInput');
+      input.select();
+      navigator.clipboard.writeText(input.value).then(() => showToast('已複製！請至 Apple Podcasts 貼上'));
+      const curSeries = PODCAST_DATA.series.find(s => s.id === activeSeriesId);
+      trackEvent('rss_copy', {
+        series_id: curSeries ? curSeries.id : 'all',
+        series_title: curSeries ? curSeries.title : '全頻道',
+        episode_title: input.value || '',
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Init App
+    init();
+  </script>
+</body>
+</html>
