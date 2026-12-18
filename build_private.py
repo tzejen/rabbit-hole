@@ -9,6 +9,7 @@ Crucially:
 - It shares the exact same responsive dark-luxe UI, audio player, speed/chapter controls, and reference docs viewer.
 """
 
+import argparse
 import os
 import sys
 import json
@@ -53,6 +54,7 @@ def load_channel_meta():
                     if k_l == "github_user": meta["github_user"] = v.strip()
                     elif k_l == "github_repo": meta["github_repo"] = v.strip()
                     elif k_l == "author": meta["author"] = v.strip()
+                    elif k_l == "audio_base_url": meta["audio_base_url"] = v.strip().rstrip("/")
                     elif k_l == "analytics_url": meta["analytics_url"] = v.strip().rstrip("/")
     return meta
 
@@ -116,6 +118,18 @@ def parse_private_caves():
                 title = parts[1]
                 subdir = parts[2] if len(parts) > 2 else ""
                 status = parts[3] if len(parts) > 3 else "未公開"
+                storage_raw = parts[4].lower() if len(parts) > 4 else ""
+
+                if storage_raw in ("r2", "git"):
+                    storage = storage_raw
+                else:
+                    existing_audio = glob.glob(os.path.join(P_ROOT_DIR, slug, "audio", "*.m4a"))
+                    if existing_audio:
+                        storage = "git"
+                    elif CHANNEL_META.get("audio_base_url"):
+                        storage = "r2"
+                    else:
+                        storage = "git"
 
                 series_dir = None
                 if subdir:
@@ -134,15 +148,17 @@ def parse_private_caves():
                         "slug": slug,
                         "title": title,
                         "dir": series_dir,
-                        "status": status
+                        "status": status,
+                        "storage": storage,
                     })
     return entries
 
-def build_private_series(entry):
+def build_private_series(entry, r2_items=None):
     slug = entry["slug"]
     s_title = entry["title"]
     s_dir = entry["dir"]
     status = entry["status"]
+    storage = entry.get("storage", "git")
 
     target_dir = os.path.join(P_ROOT_DIR, slug)
     os.makedirs(target_dir, exist_ok=True)
@@ -242,19 +258,24 @@ def build_private_series(entry):
             dur_sec = round(mp4.info.length, 2)
         file_size = os.path.getsize(fpath)
 
-        # In private mode, audio can be linked to local relative file if placed in folder, or github release asset
-        # To make it work immediately even before github release, let's copy or symlink the audio or provide standard audio URL
-        # We can also store audio locally in p/<slug>/audio/ or reference GitHub Release if uploaded!
-        # For seamless zero-config local and web playback, we place audio in `audio/` within the private directory:
+        audio_base_url = CHANNEL_META.get("audio_base_url", "").rstrip("/")
         audio_subfolder = os.path.join(target_dir, "audio")
-        os.makedirs(audio_subfolder, exist_ok=True)
-        dst_audio_path = os.path.join(audio_subfolder, fname)
-        # Copy audio if not exists or size differs
-        if not os.path.exists(dst_audio_path) or os.path.getsize(dst_audio_path) != file_size:
-            print(f"   Copying audio: {fname} -> p/{slug}/audio/{fname}")
-            shutil.copy2(fpath, dst_audio_path)
-
-        audio_url = f"audio/{fname}"
+        if storage == "r2" and audio_base_url:
+            if os.path.isdir(audio_subfolder):
+                shutil.rmtree(audio_subfolder, ignore_errors=True)
+            r2_key = f"p/{slug}/ep{idx:02d}.m4a"
+            audio_url = f"{audio_base_url}/{r2_key}"
+            release_fname = r2_key
+            if r2_items is not None:
+                r2_items.append((r2_key, fpath, file_size, "audio/mp4"))
+        else:
+            os.makedirs(audio_subfolder, exist_ok=True)
+            dst_audio_path = os.path.join(audio_subfolder, fname)
+            if not os.path.exists(dst_audio_path) or os.path.getsize(dst_audio_path) != file_size:
+                print(f"   Copying audio: {fname} -> p/{slug}/audio/{fname}")
+                shutil.copy2(fpath, dst_audio_path)
+            audio_url = f"audio/{fname}"
+            release_fname = fname
 
         ep_data = {
             "series_id": slug,
@@ -264,7 +285,7 @@ def build_private_series(entry):
             "episode": idx,
             "title": formatted_title,
             "filename": fname,
-            "release_filename": fname,
+            "release_filename": release_fname,
             "audio_url": audio_url,
             "local_path": fpath,
             "file_size": file_size,
@@ -1464,6 +1485,10 @@ def generate_private_index(series_summaries, other_workspace_series):
     print(f"   [OK] Generated private directory index -> {index_html_path} ({len(html_template):,} bytes)")
 
 def main():
+    parser = argparse.ArgumentParser(description="Build private/unlisted series players and optionally sync R2 audio.")
+    parser.add_argument("--skip-r2", action="store_true", help="Skip uploading private audio to Cloudflare R2")
+    args = parser.parse_args()
+
     print("=== Scanning Private / Unlisted Caves ===")
     entries = parse_private_caves()
     if not entries:
@@ -1472,15 +1497,23 @@ def main():
 
     summaries = []
     configured_dirs = set()
+    r2_items = []
     for entry in entries:
         if entry.get("dir"):
             configured_dirs.add(os.path.abspath(entry["dir"]))
-        summary = build_private_series(entry)
+        summary = build_private_series(entry, r2_items=r2_items)
         if summary:
             summaries.append(summary)
 
     other_series = scan_workspace_other_series(configured_dirs)
     generate_private_index(summaries, other_series)
+
+    audio_base_url = CHANNEL_META.get("audio_base_url", "").rstrip("/")
+    if r2_items and audio_base_url and not args.skip_r2:
+        if DIST_DIR not in sys.path:
+            sys.path.insert(0, DIST_DIR)
+        import upload_to_github
+        upload_to_github.sync_r2(r2_items, audio_base_url)
 
     print("\n[SUCCESS] Private series processing complete!")
 
