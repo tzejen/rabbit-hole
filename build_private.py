@@ -10,6 +10,7 @@ Crucially:
 """
 
 import argparse
+import html as html_lib
 import os
 import sys
 import json
@@ -59,6 +60,551 @@ def load_channel_meta():
     return meta
 
 CHANNEL_META = load_channel_meta()
+
+
+def _md_inline(text: str) -> str:
+    """Escape HTML and render inline Markdown code spans and bold text."""
+    escaped = html_lib.escape(text, quote=True)
+    code_spans = []
+
+    def _stash_code(match):
+        code_spans.append(f"<code>{match.group(1)}</code>")
+        return f"\x00CODE{len(code_spans) - 1}\x00"
+
+    escaped = re.sub(r"`([^`]+)`", _stash_code, escaped)
+    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    for idx, span in enumerate(code_spans):
+        escaped = escaped.replace(f"\x00CODE{idx}\x00", span)
+    return escaped
+
+
+def _parse_pipe_row(line: str) -> list[str]:
+    """Split a Markdown table pipe row into trimmed cell strings."""
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return [cell.strip() for cell in stripped.split("|")]
+
+
+def render_markdown_doc_html(
+    md_text: str,
+    doc_title: str,
+    series_title: str,
+    back_href: str = "./",
+) -> str:
+    """Render a reference Markdown file into a standalone dark-luxe HTML page."""
+    lines = md_text.splitlines()
+    h1_title = ""
+    intro_parts = []
+    sections = []
+    current_sec = None
+    toc_items = []
+
+    def _target_buf():
+        return current_sec["parts"] if current_sec is not None else intro_parts
+
+    def _flush_list(list_items, buf):
+        if list_items:
+            buf.append("<ul>\n" + "\n".join(f"  <li>{_md_inline(item)}</li>" for item in list_items) + "\n</ul>")
+            list_items.clear()
+
+    def _flush_quote(quote_lines, buf):
+        if quote_lines:
+            buf.append("<blockquote>" + "<br>".join(_md_inline(q) for q in quote_lines) + "</blockquote>")
+            quote_lines.clear()
+
+    i = 0
+    list_items = []
+    quote_lines = []
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            i += 1
+            continue
+
+        if stripped.startswith("# ") and not h1_title and current_sec is None:
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            h1_title = stripped[2:].strip()
+            i += 1
+            continue
+
+        if stripped.startswith("## "):
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            sec_title = stripped[3:].strip()
+            sec_id = f"sec-{len(sections) + 1}"
+            ep_m = re.match(r"^(Ep\d+)", sec_title, re.I)
+            short_label = ep_m.group(1) if ep_m else sec_title
+            toc_items.append((sec_id, short_label, sec_title))
+            current_sec = {"id": sec_id, "title": sec_title, "parts": []}
+            sections.append(current_sec)
+            i += 1
+            continue
+
+        if stripped.startswith("### "):
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            _target_buf().append(f"<h3>{_md_inline(stripped[4:].strip())}</h3>")
+            i += 1
+            continue
+
+        if re.match(r"^-{3,}$", stripped):
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            if current_sec is not None:
+                _target_buf().append("<hr>")
+            i += 1
+            continue
+
+        # Markdown pipe table
+        if (
+            "|" in stripped
+            and i + 1 < n
+            and re.match(r"^\|?[\s:\-]+\|[\s:\-\|]*$", lines[i + 1].strip())
+        ):
+            _flush_list(list_items, _target_buf())
+            _flush_quote(quote_lines, _target_buf())
+            headers = _parse_pipe_row(stripped)
+            i += 2  # skip header and separator row
+            rows_html = []
+            while i < n and lines[i].strip().startswith("|") and "|" in lines[i].strip()[1:]:
+                cells = _parse_pipe_row(lines[i])
+                tds = []
+                for idx_c, cell in enumerate(cells):
+                    col_cls = "col-time" if idx_c == 0 and re.match(r"^`?\d{1,2}:\d{2}`?$", cell) else (
+                        "col-term" if idx_c == 1 else "col-desc"
+                    )
+                    lbl = html_lib.escape(headers[idx_c], quote=True) if idx_c < len(headers) else ""
+                    tds.append(f'<td class="{col_cls}" data-label="{lbl}">{_md_inline(cell)}</td>')
+                rows_html.append(f'<tr class="entry-row">{"".join(tds)}</tr>')
+                i += 1
+            ths = "".join(f"<th>{_md_inline(h)}</th>" for h in headers)
+            _target_buf().append(
+                '<div class="table-wrap"><table class="glossary-table">'
+                f"<thead><tr>{ths}</tr></thead>"
+                f"<tbody>{''.join(rows_html)}</tbody>"
+                "</table></div>"
+            )
+            continue
+
+        if stripped.startswith("- ") or stripped.startswith("* "):
+            _flush_quote(quote_lines, _target_buf())
+            list_items.append(stripped[2:].strip())
+            i += 1
+            continue
+
+        if stripped.startswith("> "):
+            _flush_list(list_items, _target_buf())
+            quote_lines.append(stripped[2:].strip())
+            i += 1
+            continue
+
+        _flush_list(list_items, _target_buf())
+        _flush_quote(quote_lines, _target_buf())
+        _target_buf().append(f"<p>{_md_inline(stripped)}</p>")
+        i += 1
+
+    _flush_list(list_items, _target_buf())
+    _flush_quote(quote_lines, _target_buf())
+
+    page_heading = h1_title or doc_title
+    toc_html = ""
+    if toc_items:
+        pills = "".join(
+            f'<a class="toc-pill" href="#{sec_id}" title="{html_lib.escape(full, quote=True)}">{html_lib.escape(short)}</a>'
+            for sec_id, short, full in toc_items
+        )
+        toc_html = f'<nav class="toc-bar" aria-label="章節快速跳轉">{pills}</nav>'
+
+    sections_html = ""
+    for sec in sections:
+        sec_body = "\n".join(sec["parts"])
+        sections_html += (
+            f'<section class="doc-section" id="{sec["id"]}">\n'
+            f'  <h2>{_md_inline(sec["title"])}</h2>\n'
+            f"  {sec_body}\n"
+            "</section>\n"
+        )
+
+    intro_html = "\n".join(intro_parts)
+    esc_page_title = html_lib.escape(f"{page_heading} — {series_title}")
+    esc_series_title = html_lib.escape(series_title)
+    esc_back_href = html_lib.escape(back_href, quote=True)
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc_page_title}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {{
+      --bg-midnight: #0b1120;
+      --bg-card: #131d35;
+      --bg-row-alt: rgba(25, 39, 69, 0.45);
+      --gold-primary: #d4af37;
+      --gold-light: #f3d478;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(212, 175, 55, 0.22);
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }}
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html {{ scroll-behavior: smooth; }}
+    body {{
+      font-family: var(--font-stack);
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 64px;
+      min-height: 100vh;
+    }}
+    .site-header {{
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }}
+    .header-inner {{
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }}
+    .brand-name {{
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      cursor: default;
+      user-select: none;
+    }}
+    .back-link {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      background: rgba(212, 175, 55, 0.08);
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }}
+    .back-link:hover {{
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }}
+    .container {{
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }}
+    .hero-card {{
+      background: linear-gradient(145deg, #131d35 0%, #0f172a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      margin-bottom: 18px;
+    }}
+    .series-kicker {{
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }}
+    h1 {{
+      font-size: 1.5rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }}
+    .hero-card p {{
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }}
+    .controls-wrap {{
+      position: sticky;
+      top: 54px;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 0 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }}
+    .toc-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }}
+    .toc-pill {{
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }}
+    .toc-pill:hover {{
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }}
+    .search-row {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+    #searchInput {{
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }}
+    #searchInput:focus {{
+      border-color: var(--gold-primary);
+    }}
+    #searchInput::placeholder {{
+      color: var(--text-muted);
+    }}
+    #searchCount {{
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      display: none;
+    }}
+    .doc-section {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      margin-bottom: 20px;
+      scroll-margin-top: 165px;
+    }}
+    .doc-section h2 {{
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }}
+    .doc-section h3 {{
+      font-size: 1rem;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+    }}
+    .doc-section p, .doc-section ul, .doc-section blockquote {{
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }}
+    .doc-section ul {{ padding-left: 20px; }}
+    .doc-section blockquote {{
+      border-left: 3px solid var(--gold-primary);
+      padding: 6px 12px;
+      color: var(--text-muted);
+      background: rgba(11, 17, 32, 0.45);
+      border-radius: 0 8px 8px 0;
+    }}
+    .doc-section hr {{
+      border: none;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      margin: 14px 0;
+    }}
+    code {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }}
+    strong {{ color: #ffffff; font-weight: 700; }}
+    .table-wrap {{ width: 100%; }}
+    .glossary-table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }}
+    .glossary-table thead th {{
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--gold-primary);
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      font-weight: 600;
+    }}
+    .glossary-table tbody td {{
+      padding: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: top;
+    }}
+    .glossary-table tbody tr:nth-child(even) {{
+      background: var(--bg-row-alt);
+    }}
+    .glossary-table tbody tr:last-child td {{
+      border-bottom: none;
+    }}
+    td.col-time {{ width: 76px; white-space: nowrap; }}
+    td.col-term {{ width: 32%; }}
+    td.col-desc {{ color: #dbe4f0; }}
+    .no-results {{
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }}
+    @media (max-width: 639px) {{
+      .container {{ padding: 16px 12px 0; }}
+      .hero-card {{ padding: 16px; }}
+      h1 {{ font-size: 1.26rem; }}
+      .controls-wrap {{ top: 49px; }}
+      .doc-section {{ padding: 14px 12px 10px; scroll-margin-top: 175px; }}
+      .glossary-table thead {{ display: none; }}
+      .glossary-table, .glossary-table tbody, .glossary-table tr, .glossary-table td {{
+        display: block;
+        width: 100%;
+      }}
+      .glossary-table tbody tr {{
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        border-radius: 8px;
+      }}
+      .glossary-table tbody td {{
+        padding: 2px 0;
+        border-bottom: none;
+      }}
+      td.col-time {{
+        width: auto;
+        margin-bottom: 3px;
+      }}
+      td.col-term {{
+        width: auto;
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }}
+      td.col-desc {{
+        font-size: 0.92rem;
+      }}
+    }}
+    @media print {{
+      body {{ background: #ffffff; color: #111827; padding-bottom: 0; }}
+      .site-header, .controls-wrap, .no-results {{ display: none !important; }}
+      .container {{ max-width: 100%; padding: 0; }}
+      .hero-card, .doc-section {{
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        break-inside: auto;
+      }}
+      .doc-section h2, .series-kicker, strong {{ color: #111827; }}
+      .hero-card p, td.col-desc {{ color: #374151; }}
+      code {{ background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }}
+      .glossary-table tbody tr:nth-child(even) {{ background: #f9fafb; }}
+    }}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-name">🐇 兔子洞筆記</div>
+      <a class="back-link" href="{esc_back_href}">← 回到收聽頁面</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-card">
+      <div class="series-kicker">{esc_series_title}</div>
+      <h1>{_md_inline(page_heading)}</h1>
+      {intro_html}
+    </section>
+    <div class="controls-wrap">
+      {toc_html}
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜尋名詞、人名、注音或關鍵字..." aria-label="搜尋詞彙">
+        <span id="searchCount"></span>
+      </div>
+    </div>
+    {sections_html}
+    <div id="noResults" class="no-results">找不到符合關鍵字的項目。</div>
+  </main>
+  <script>
+    (function () {{
+      const input = document.getElementById('searchInput');
+      const countEl = document.getElementById('searchCount');
+      const noResults = document.getElementById('noResults');
+      const sections = Array.from(document.querySelectorAll('.doc-section'));
+      if (!input) return;
+
+      input.addEventListener('input', function () {{
+        const q = input.value.trim().toLowerCase();
+        let totalMatches = 0;
+        let visibleSections = 0;
+
+        sections.forEach(function (sec) {{
+          const rows = Array.from(sec.querySelectorAll('tr.entry-row'));
+          if (rows.length === 0) {{
+            const hit = !q || sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? '' : 'none';
+            if (hit) visibleSections++;
+            return;
+          }}
+          let secMatches = 0;
+          rows.forEach(function (row) {{
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = hit ? '' : 'none';
+            if (hit) {{
+              secMatches++;
+              totalMatches++;
+            }}
+          }});
+          sec.style.display = secMatches > 0 ? '' : 'none';
+          if (secMatches > 0) visibleSections++;
+        }});
+
+        if (q) {{
+          countEl.style.display = 'inline';
+          countEl.textContent = `找到 ${{totalMatches}} 筆`;
+          noResults.style.display = visibleSections === 0 ? 'block' : 'none';
+        }} else {{
+          countEl.style.display = 'none';
+          noResults.style.display = 'none';
+        }}
+      }});
+    }})();
+  </script>
+</body>
+</html>
+"""
 
 def get_audio_duration_and_chapters(file_path):
     duration_sec = 0.0
@@ -344,6 +890,18 @@ def build_private_series(entry, r2_items=None):
                         series_docs_content[doc_id] = fp.read()
                 except Exception:
                     series_docs_content[doc_id] = ""
+
+            if ext_lower == ".md" and series_docs_content.get(doc_id):
+                md_text = series_docs_content[doc_id]
+                doc_html_fname = f"{base_name}.html"
+                active_doc_fnames.add(doc_html_fname)
+                with open(os.path.join(docs_dir, doc_html_fname), "w", encoding="utf-8") as hf:
+                    hf.write(render_markdown_doc_html(md_text, clean_doc_title, s_title, back_href="../"))
+                if "glossary" in base_name.lower():
+                    glossary_out = os.path.join(target_dir, "glossary.html")
+                    with open(glossary_out, "w", encoding="utf-8") as gf:
+                        gf.write(render_markdown_doc_html(md_text, clean_doc_title, s_title, back_href="./"))
+                    print(f"   [OK] Generated standalone glossary page -> {glossary_out}")
 
             ref_docs_list.append(doc_info)
 

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《LACRIMA：當代淚水與高級訂製》全劇角色與演員跨界背景對照指南 — 《LACRIMA》：當代淚水與高級訂製</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg-midnight: #0b1120;
+      --bg-card: #131d35;
+      --bg-row-alt: rgba(25, 39, 69, 0.45);
+      --gold-primary: #d4af37;
+      --gold-light: #f3d478;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(212, 175, 55, 0.22);
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 64px;
+      min-height: 100vh;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      cursor: default;
+      user-select: none;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      background: rgba(212, 175, 55, 0.08);
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .back-link:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, #131d35 0%, #0f172a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      margin-bottom: 18px;
+    }
+    .series-kicker {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .controls-wrap {
+      position: sticky;
+      top: 54px;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 0 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toc-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .toc-pill:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    #searchInput:focus {
+      border-color: var(--gold-primary);
+    }
+    #searchInput::placeholder {
+      color: var(--text-muted);
+    }
+    #searchCount {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      display: none;
+    }
+    .doc-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      margin-bottom: 20px;
+      scroll-margin-top: 165px;
+    }
+    .doc-section h2 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .doc-section h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+    }
+    .doc-section p, .doc-section ul, .doc-section blockquote {
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+    .doc-section ul { padding-left: 20px; }
+    .doc-section blockquote {
+      border-left: 3px solid var(--gold-primary);
+      padding: 6px 12px;
+      color: var(--text-muted);
+      background: rgba(11, 17, 32, 0.45);
+      border-radius: 0 8px 8px 0;
+    }
+    .doc-section hr {
+      border: none;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      margin: 14px 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    .table-wrap { width: 100%; }
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .glossary-table thead th {
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--gold-primary);
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      font-weight: 600;
+    }
+    .glossary-table tbody td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: top;
+    }
+    .glossary-table tbody tr:nth-child(even) {
+      background: var(--bg-row-alt);
+    }
+    .glossary-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    td.col-time { width: 76px; white-space: nowrap; }
+    td.col-term { width: 32%; }
+    td.col-desc { color: #dbe4f0; }
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }
+    @media (max-width: 639px) {
+      .container { padding: 16px 12px 0; }
+      .hero-card { padding: 16px; }
+      h1 { font-size: 1.26rem; }
+      .controls-wrap { top: 49px; }
+      .doc-section { padding: 14px 12px 10px; scroll-margin-top: 175px; }
+      .glossary-table thead { display: none; }
+      .glossary-table, .glossary-table tbody, .glossary-table tr, .glossary-table td {
+        display: block;
+        width: 100%;
+      }
+      .glossary-table tbody tr {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        border-radius: 8px;
+      }
+      .glossary-table tbody td {
+        padding: 2px 0;
+        border-bottom: none;
+      }
+      td.col-time {
+        width: auto;
+        margin-bottom: 3px;
+      }
+      td.col-term {
+        width: auto;
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+      td.col-desc {
+        font-size: 0.92rem;
+      }
+    }
+    @media print {
+      body { background: #ffffff; color: #111827; padding-bottom: 0; }
+      .site-header, .controls-wrap, .no-results { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero-card, .doc-section {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        break-inside: auto;
+      }
+      .doc-section h2, .series-kicker, strong { color: #111827; }
+      .hero-card p, td.col-desc { color: #374151; }
+      code { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+      .glossary-table tbody tr:nth-child(even) { background: #f9fafb; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-name">🐇 兔子洞筆記</div>
+      <a class="back-link" href="../">← 回到收聽頁面</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-card">
+      <div class="series-kicker">《LACRIMA》：當代淚水與高級訂製</div>
+      <h1>《LACRIMA：當代淚水與高級訂製》全劇角色與演員跨界背景對照指南</h1>
+      <blockquote><strong>資料來源</strong>：史特拉斯堡國家劇院（Théâtre National de Strasbourg, TNS）官方媒體手冊（*Dossier de presse*）、亞維儂藝術節（Festival d&#x27;Avignon）、巴黎歐洲劇院（Odéon - Théâtre de l&#x27;Europe）、英國《衛報》（*The Guardian*）與澳洲《ArtsHub》劇評。</blockquote>
+    </section>
+    <div class="controls-wrap">
+      <nav class="toc-bar" aria-label="章節快速跳轉"><a class="toc-pill" href="#sec-1" title="一、主創團隊（Équipe Artistique）">一、主創團隊（Équipe Artistique）</a><a class="toc-pill" href="#sec-2" title="二、全劇演員角色配置與跨界人生圖譜（Distribution &amp; Biographies）">二、全劇演員角色配置與跨界人生圖譜（Distribution &amp; Biographies）</a></nav>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜尋名詞、人名、注音或關鍵字..." aria-label="搜尋詞彙">
+        <span id="searchCount"></span>
+      </div>
+    </div>
+    <section class="doc-section" id="sec-1">
+  <h2>一、主創團隊（Équipe Artistique）</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>職務</th><th>姓名</th><th>簡介與作品亮點</th></tr></thead><tbody><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>編劇與導演</strong></td><td class="col-term" data-label="姓名"><strong>Caroline Guiela Nguyen</strong>&lt;br&gt;（卡洛琳・吉耶拉・阮）</td><td class="col-desc" data-label="簡介與作品亮點">社會學出身，2009 年畢業於史特拉斯堡國家劇院學院（École du TNS）並創立 <code>Les Hommes Approximatifs</code> 劇團；2023 年 9 月接任史特拉斯堡國家劇院（TNS）暨學院總監（首位執掌法國國家劇院的少數族裔女性）。代表作包含《西貢》（*SAIGON*, 2017）、《博愛：奇幻故事》（*FRATERNITÉ, Conte fantastique*, 2021）、柏林邵賓納劇院《童年檔案》（*KINDHEITSARCHIVE*, 2022）與《LACRIMA》（2024）。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>服裝與高訂工藝設計</strong></td><td class="col-term" data-label="姓名"><strong>Benjamin Moreau</strong>&lt;br&gt;（班傑明・莫羅）</td><td class="col-desc" data-label="簡介與作品亮點">自 2007 年起與導演合作至今，負責將 Dior（Maria Grazia Chiuri）的精緻古典與 Alexander McQueen 的城市粗獷盔甲感融合為劇中虛構高訂屋 <code>Maison Beliana</code>，並與 TNS 工坊主任 Pauline Zurini、刺繡師 Edwin Nussbaumer 復刻阿朗松皇室面紗。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>舞台布景設計</strong></td><td class="col-term" data-label="姓名"><strong>Alice Duchange</strong>&lt;br&gt;（愛麗絲・杜尚日）</td><td class="col-desc" data-label="簡介與作品亮點">織品藝術與 TNS 舞台設計系出身，2008 年加入劇團；設計刻意顯露後台側翼、三地合一（巴黎、阿朗松、孟買）的工坊空間。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>視訊設計與戲劇構作</strong></td><td class="col-term" data-label="姓名"><strong>Jérémie Scheidler</strong>&lt;br&gt;（傑瑞米・謝德勒）</td><td class="col-desc" data-label="簡介與作品亮點">哲學與心理學背景，設計受美劇《24小時反恐任務》（*24 Heures chrono*）啟發的分割畫面（Split-Screen）與微距攝影機（Webcam）系統。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>燈光設計</strong></td><td class="col-term" data-label="姓名"><strong>Mathilde Chamoux &amp; Jérémie Papin</strong></td><td class="col-desc" data-label="簡介與作品亮點">共同打造工坊冷冽日光燈與劇場詩意光影的戲劇性轉換。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>聲音與原創音樂</strong></td><td class="col-term" data-label="姓名"><strong>Antoine Richard、Jean-Baptiste Cognet、Teddy Gauliat-Pitois</strong></td><td class="col-desc" data-label="簡介與作品亮點">融合縫紉機轟鳴、絕對寂靜的呼吸聲與環境電子弦樂（Quatuor Adastra 四重奏錄製）。</td></tr><tr class="entry-row"><td class="col-desc" data-label="職務"><strong>多語劇本翻譯</strong></td><td class="col-term" data-label="姓名"><strong>Rajarajeswari Parisot</strong>（坦米爾語）&lt;br&gt;<strong>Carl Holland</strong>（英語）&lt;br&gt;<strong>Nadia Bourgeois</strong>（法國手語 LSF）</td><td class="col-desc" data-label="簡介與作品亮點">促成法語、英語、坦米爾語與法國手語四種語言在舞台上的真實交鋒。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-2">
+  <h2>二、全劇演員角色配置與跨界人生圖譜（Distribution &amp; Biographies）</h2>
+  <p>《LACRIMA》首次打破導演過往「一張臉、一個角色」的創作鐵則，除女主角 <strong>Maud Le Grevellec</strong> 外，所有職業與非職業演員皆在劇中分飾多角，並於 30 秒內透過更換白袍下的鞋子、眼鏡與髮型完成轉換：</p>
+<h3>1. 莫德・勒・格雷維萊克（Maud Le Grevellec）—【全劇唯一「一人只演一角」】</h3>
+<ul>
+  <li><strong>劇中角色</strong>：</li>
+  <li><strong>Marion（瑪麗昂）</strong>：巴黎高級訂製服品牌 <code>Maison Beliana</code> 的首席工坊主任（Première d&#x27;atelier），Julien 的妻子、Camille 的母親。</li>
+  <li><strong>跨界背景</strong>：法國洛里昂（Lorient）出身，畢業於史特拉斯堡國家劇院學院（École du TNS），曾長期擔任 Stéphane Braunschweig 時期的 TNS 常駐劇團演員，並與校友共創 <code>Incognito</code> 劇團逾十年；2020 年起自《西貢》開始與導演合作。在全劇皆可分飾多角的設計下，唯獨她一人從頭到尾被鎖在 Marion 一角中，成為承受高訂保密高壓與家庭暴力的情感「承重牆」。</li>
+</ul>
+<h3>2. 丹・阿圖斯（Dan Artus）—【資深職業演員／現實中 Dinah Bellity 之子】</h3>
+<ul>
+  <li><strong>劇中分飾三角</strong>：</li>
+</ul>
+<p>1. <strong>Julien（朱利安）</strong>：巴黎高訂工坊打版師（Patronnier），Marion 的丈夫（深陷家暴與精神失控）。</p>
+<p>2. <strong>廣播電台主持人（Présentateur radio）</strong>。</p>
+<p>3. <strong>勞動檢查員（Contrôleur du travail）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：1997–2000 年受訓於布列塔尼國家劇院學院，自 2014 年起參與 <code>Les Hommes Approximatifs</code> 劇團所有作品；長期在非傳統劇場空間（廢棄工廠、機棚、荒廢戲院）及監獄中與受刑人合作創排，2023 年起擔任 TNS 戲劇學院表演組導師。</li>
+</ul>
+<h3>3. 蒂娜・貝利提（Dinah Bellity）—【非職業演員／現實中 Dan Artus 的親生母親】</h3>
+<ul>
+  <li><strong>劇中分飾二角</strong>：</li>
+</ul>
+<p>1. <strong>Suzanne（蘇珊）</strong>：巴黎高訂工坊資深車縫技工（Mécanicienne），劇中同樣飾演 Julien 的母親。</p>
+<p>2. <strong>Vera（薇拉）</strong>：阿朗松蕾絲博物館館長（Directrice du musée d&#x27;Alençon）。</p>
+<ul>
+  <li><strong>跨界背景</strong>：成長於法國與突尼西亞之間，年輕時曾任小學教師（Institutrice），後轉任醫療秘書（Secrétariat médical）；育有三名子女（包含本劇演員 Dan Artus）。《LACRIMA》是她人生第一次踏上戲劇舞台。</li>
+</ul>
+<h3>4. 莉莉安・利波（Liliane Lipau）—【非職業演員／巴黎社區菜園街頭選角】</h3>
+<ul>
+  <li><strong>劇中分飾二角</strong>：</li>
+</ul>
+<p>1. <strong>Thérèse（塔芮絲）</strong>：法國諾曼第阿朗松工坊的資深蕾絲女工（Dentellière d&#x27;Alençon），背負家族姊妹 Rose 的家暴死亡秘密。</p>
+<p>2. <strong>巴黎工坊車縫技工（Mécanicienne）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：生於法國科雷茲省（Corrèze）、成長於多爾多涅省，年輕時熱愛田徑與跳高運動；長期投入巴黎第 20 區街坊互助協會 <code>Tous ensemble</code>，負責照料共享社區菜園並協助鄰里長者。2023 年 6 月在共享菜園耕作時被劇團透過「街頭選角（casting sauvage）」發掘，人生首次登台演出。</li>
+</ul>
+<h3>5. 娜妮（Nanii / Nérimène Bensalah）—【非職業演員／工廠女工與即興饒舌歌手】</h3>
+<ul>
+  <li><strong>劇中分飾二角</strong>：</li>
+</ul>
+<p>1. <strong>Sarah（莎拉）</strong>：高級訂製工坊的尋布與特殊材質採購員（Sourceuse）。</p>
+<p>2. <strong>Sophia（蘇菲亞）</strong>：阿朗松蕾絲工坊的年輕學徒女工（Dentellière，原型取材自棄醫從藝、拯救阿朗松蕾絲失傳危機的 25 歲前醫學院學生 Amandine）。</p>
+<ul>
+  <li><strong>跨界背景</strong>：在巴黎近郊羅曼維爾（Romainville）六個孩子的大家庭長大，12 歲開始寫作、14 歲取藝名 <code>Nanii</code>；取得個人照護服務文憑後，一邊在工廠流水線工作、一邊在社群媒體發布即興饒舌（freestyle rap）影片；22 歲時以饒舌歌手身分通過《博愛》（*FRATERNITÉ*）試鏡首次接觸劇場，進而參演《LACRIMA》。</li>
+</ul>
+<h3>6. 拉賈拉傑斯瓦里・帕里索博士（Dr. Rajarajeswari Parisot）—【非職業演員／印度經濟學家、聲樂家與坦米爾語劇本譯者】</h3>
+<ul>
+  <li><strong>劇中分飾四角</strong>：</li>
+</ul>
+<p>1. <strong>Anita（阿妮塔）</strong>：負責巴黎高訂屋與孟買工坊視訊溝通的坦米爾語口譯員（Traductrice）。</p>
+<p>2. <strong>Khadija（卡蒂嘉）</strong>：孟買刺繡大師 Abdul 的妻子。</p>
+<p>3. <strong>巴黎工坊車縫技工（Mécanicienne）</strong>。</p>
+<p>4. <strong>阿朗松蕾絲女工（Dentellière）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：出生於印度本地治里（Pondicherry），於清奈（馬德拉斯）大學任經濟學系副教授（Maître de conférences），1982 年定居法國後創辦 <code>VIDYALAYA</code> 協會推廣印度古典音樂與婆羅多舞（Bharata Natyam），同時擔任本劇官方坦米爾語翻譯。</li>
+</ul>
+<h3>7. 查爾斯・維諾斯・伊魯達亞拉傑（Charles Vinoth Irudhayaraj）—【海運物流上班族轉戰南印電影反派巨星】</h3>
+<ul>
+  <li><strong>劇中分飾四角</strong>：</li>
+</ul>
+<p>1. <strong>Abdul（阿卜杜勒）</strong>：孟買首席刺繡大師（Brodeur），在公爵夫人緞上縫製上千朵玫瑰與珍珠而逐漸失明。</p>
+<p>2. <strong>車縫技工（Mécanicien）</strong>。</p>
+<p>3. <strong>公證人（Notaire）</strong>。</p>
+<p>4. <strong>倫敦 V&amp;A 博物館押運保鑣（Convoyeur de fond du V&amp;A）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：生於印度清奈近郊，於清奈 Loyola 學院主修英國文學後，在海運物流業當了整整 8 年上班族；因厭倦日常文書生活加入業餘劇團，2008 年進入本地治里 <code>Indianostrum</code> 劇團並在陽光劇團（Théâtre du Soleil）協助下赴法巡演；隨後成為南印坦米爾影壇（Kollywood）知名演員，演出逾 20 部電影（以《Madras》入圍 Vijay Award 最佳反派獎，並與巨星 Rajinikanth 合演《Kabali》），2013 年更執導修鞋匠紀錄片《Dr. Shoe Maker》。</li>
+</ul>
+<h3>8. 瓦桑・塞爾瓦姆（Vasanth Selvam）—【電腦軟體工程師轉戰坎城金棕櫚獎演員】</h3>
+<ul>
+  <li><strong>劇中分飾二角（跨階級雙重鏡像）</strong>：</li>
+</ul>
+<p>1. <strong>Manoj（馬諾吉）</strong>：孟買 <code>Shaina</code> 刺繡工坊藝術總監與負責人（原型融合現實顧問、孟買 2M 工坊創辦人 Maximiliano Modesti）。</p>
+<p>2. <strong>Alexander（亞歷山大）</strong>：巴黎 <code>Maison Beliana</code> 高級訂製屋的首席設計師（Styliste）。</p>
+<ul>
+  <li><strong>跨界背景</strong>：生於印度坦米爾那都邦小村莊，原本擔任電腦軟體工程師（Ingénieur informatique）；2007 年與導演 Koumarane Valavane 在本地治里共創 <code>Indianostrum</code> 劇團並研習印度傳統武術；2014 年首次赴法即主演名導賈克・歐迪亞（Jacques Audiard）榮獲坎城影展金棕櫚獎的電影《流離者之歌》（*Dheepan*），並曾與彼得・布魯克（Peter Brook）合作《Le Prisonnier》。</li>
+</ul>
+<h3>9. 娜塔莎・卡許曼（Natasha Cashman）—【五十歲考入法國頂級電影學院的跨界演員與編劇】</h3>
+<ul>
+  <li><strong>劇中分飾四角</strong>：</li>
+</ul>
+<p>1. <strong>Dr. Villanova（維拉諾瓦醫師）</strong>：追蹤蕾絲女工呼吸中止症與職災的職業病專科醫師（Médecin du travail）。</p>
+<p>2. <strong>Claude（克勞德）</strong>：巴黎高訂工坊資深車縫技工（Mécanicienne）。</p>
+<p>3. <strong>倫敦 V&amp;A 博物館館長（Directrice du musée V&amp;A）</strong>。</p>
+<p>4. <strong>眼科醫師（Ophtalmologue）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：倫敦出生的愛爾蘭裔演員，南安普敦大學戲劇系畢業後活躍於倫敦與阿姆斯特丹實驗劇場，1976 年移居巴黎並進入巴黎高等戲劇藝術學院；曾與英國名導史蒂芬・佛瑞爾斯（Stephen Frears）合作電影，在年過五十歲時決定報考法國頂級電影學院 <code>La Fémis</code> 攻讀劇本寫作。</li>
+</ul>
+<h3>10. 安娜艾兒・揚・凱爾吉斯泰爾（Anaële Jan Kerguistel）—【橫跨法國、巴西與剛果的年輕世代演員】</h3>
+<ul>
+  <li><strong>劇中分飾三角</strong>：</li>
+</ul>
+<p>1. <strong>Camille（卡蜜兒）</strong>：Marion 與 Julien 的 18 歲女兒，代表拒絕繼承上一代沉默與家暴創傷的新世代。</p>
+<p>2. <strong>口譯員（Interprète）</strong>。</p>
+<p>3. <strong>廣播電台助理（Assistante radio）</strong>。</p>
+<ul>
+  <li><strong>跨界背景</strong>：來自法國布列塔尼海岸小鎮杜阿爾納內（Douarnenez），母親為巴西人、父親為布列塔尼攝影指導；曾於法國陽光劇團實習並赴巴西里約熱內盧修習戲劇，後就讀史特拉斯堡大學表演藝術系，曾遠赴剛果黑角（Pointe-Noire）與當地青年建立流動圖書館與演出。</li>
+</ul>
+<h3>11. 視訊與聲音演出群像（En vidéo &amp; Voix）</h3>
+<ul>
+  <li><strong>視訊演出（En vidéo）</strong>：</li>
+  <li><strong>Nadia Bourgeois（娜迪亞・布爾喬亞）</strong>：聽障演員與法國手語（LSF）翻譯家，在分割畫面視訊中以手語演繹。</li>
+  <li><strong>Charles Schera、Fleur Sulmont</strong>。</li>
+  <li><strong>聲音演出（Voix）</strong>：</li>
+  <li><strong>Louise Marcia Blévins、Béatrice Dedieu、David Geselson、Kathy Packianathan、Jessica Savage-Hanford</strong>。</li>
+</ul>
+</section>
+
+    <div id="noResults" class="no-results">找不到符合關鍵字的項目。</div>
+  </main>
+  <script>
+    (function () {
+      const input = document.getElementById('searchInput');
+      const countEl = document.getElementById('searchCount');
+      const noResults = document.getElementById('noResults');
+      const sections = Array.from(document.querySelectorAll('.doc-section'));
+      if (!input) return;
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let totalMatches = 0;
+        let visibleSections = 0;
+
+        sections.forEach(function (sec) {
+          const rows = Array.from(sec.querySelectorAll('tr.entry-row'));
+          if (rows.length === 0) {
+            const hit = !q || sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? '' : 'none';
+            if (hit) visibleSections++;
+            return;
+          }
+          let secMatches = 0;
+          rows.forEach(function (row) {
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = hit ? '' : 'none';
+            if (hit) {
+              secMatches++;
+              totalMatches++;
+            }
+          });
+          sec.style.display = secMatches > 0 ? '' : 'none';
+          if (secMatches > 0) visibleSections++;
+        });
+
+        if (q) {
+          countEl.style.display = 'inline';
+          countEl.textContent = `找到 ${totalMatches} 筆`;
+          noResults.style.display = visibleSections === 0 ? 'block' : 'none';
+        } else {
+          countEl.style.display = 'none';
+          noResults.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

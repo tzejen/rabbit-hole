@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《走讀深府城》各集詞彙表（Glossary） — 走讀深府城：台南四百年的隱身地景與人物傳奇</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg-midnight: #0b1120;
+      --bg-card: #131d35;
+      --bg-row-alt: rgba(25, 39, 69, 0.45);
+      --gold-primary: #d4af37;
+      --gold-light: #f3d478;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(212, 175, 55, 0.22);
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 64px;
+      min-height: 100vh;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      cursor: default;
+      user-select: none;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      background: rgba(212, 175, 55, 0.08);
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .back-link:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, #131d35 0%, #0f172a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      margin-bottom: 18px;
+    }
+    .series-kicker {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .controls-wrap {
+      position: sticky;
+      top: 54px;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 0 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toc-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .toc-pill:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    #searchInput:focus {
+      border-color: var(--gold-primary);
+    }
+    #searchInput::placeholder {
+      color: var(--text-muted);
+    }
+    #searchCount {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      display: none;
+    }
+    .doc-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      margin-bottom: 20px;
+      scroll-margin-top: 165px;
+    }
+    .doc-section h2 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .doc-section h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+    }
+    .doc-section p, .doc-section ul, .doc-section blockquote {
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+    .doc-section ul { padding-left: 20px; }
+    .doc-section blockquote {
+      border-left: 3px solid var(--gold-primary);
+      padding: 6px 12px;
+      color: var(--text-muted);
+      background: rgba(11, 17, 32, 0.45);
+      border-radius: 0 8px 8px 0;
+    }
+    .doc-section hr {
+      border: none;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      margin: 14px 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    strong { color: #ffffff; font-weight: 700; }
+    .table-wrap { width: 100%; }
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .glossary-table thead th {
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--gold-primary);
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      font-weight: 600;
+    }
+    .glossary-table tbody td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: top;
+    }
+    .glossary-table tbody tr:nth-child(even) {
+      background: var(--bg-row-alt);
+    }
+    .glossary-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    td.col-time { width: 76px; white-space: nowrap; }
+    td.col-term { width: 32%; }
+    td.col-desc { color: #dbe4f0; }
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }
+    @media (max-width: 639px) {
+      .container { padding: 16px 12px 0; }
+      .hero-card { padding: 16px; }
+      h1 { font-size: 1.26rem; }
+      .controls-wrap { top: 49px; }
+      .doc-section { padding: 14px 12px 10px; scroll-margin-top: 175px; }
+      .glossary-table thead { display: none; }
+      .glossary-table, .glossary-table tbody, .glossary-table tr, .glossary-table td {
+        display: block;
+        width: 100%;
+      }
+      .glossary-table tbody tr {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        border-radius: 8px;
+      }
+      .glossary-table tbody td {
+        padding: 2px 0;
+        border-bottom: none;
+      }
+      td.col-time {
+        width: auto;
+        margin-bottom: 3px;
+      }
+      td.col-term {
+        width: auto;
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+      td.col-desc {
+        font-size: 0.92rem;
+      }
+    }
+    @media print {
+      body { background: #ffffff; color: #111827; padding-bottom: 0; }
+      .site-header, .controls-wrap, .no-results { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero-card, .doc-section {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        break-inside: auto;
+      }
+      .doc-section h2, .series-kicker, strong { color: #111827; }
+      .hero-card p, td.col-desc { color: #374151; }
+      code { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+      .glossary-table tbody tr:nth-child(even) { background: #f9fafb; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-name">🐇 兔子洞筆記</div>
+      <a class="back-link" href="./">← 回到收聽頁面</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-card">
+      <div class="series-kicker">走讀深府城：台南四百年的隱身地景與人物傳奇</div>
+      <h1>《走讀深府城》各集詞彙表（Glossary）</h1>
+      <p>依各集節目實際出現順序整理專有名詞、地名、歷史事件與人物；難讀字統一標註注音符號。</p>
+    </section>
+    <div class="controls-wrap">
+      <nav class="toc-bar" aria-label="章節快速跳轉"><a class="toc-pill" href="#sec-1" title="Ep01｜消失的台江內海：四百年造陸史">Ep01</a><a class="toc-pill" href="#sec-2" title="Ep02｜只在台南待了十四個月：五種視角拆解鄭成功">Ep02</a><a class="toc-pill" href="#sec-3" title="Ep03｜糖金帝國與紅磚監獄：十鼓、漁光島與晶英酒店">Ep03</a><a class="toc-pill" href="#sec-4" title="Ep04｜從海上安平到硓𥑮石老宅：洋行、運河與 1846 筑馨居">Ep04</a><a class="toc-pill" href="#sec-5" title="Ep05｜五條港三郊江湖，與扎根府城一百六十年的長老教會">Ep05</a><a class="toc-pill" href="#sec-6" title="Ep06｜一雙小腳的洋樓與桂子山起飛的雷虎">Ep06</a></nav>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜尋名詞、人名、注音或關鍵字..." aria-label="搜尋詞彙">
+        <span id="searchCount"></span>
+      </div>
+    </div>
+    <section class="doc-section" id="sec-1">
+  <h2>Ep01｜消失的台江內海：四百年造陸史</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:24</code></td><td class="col-term" data-label="名詞／人名"><strong>西門路、民權路</strong></td><td class="col-desc" data-label="說明">台南舊城中心街道；四百年前其西側即為台江內海海岸線。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:07</code></td><td class="col-term" data-label="名詞／人名"><strong>赤崁樓（ㄔˋ ㄎㄢˇ ㄌㄡˊ）</strong></td><td class="col-desc" data-label="說明">荷治時期普羅民遮城舊址；十七世紀時矗立於內海東岸沙灘高處，與海對面的安平遙遙相望。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:14</code></td><td class="col-term" data-label="名詞／人名"><strong>安平五期重劃區</strong></td><td class="col-desc" data-label="說明">今台南市安平區新市鎮一帶，四百年前仍屬海底與沙洲水域。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:19</code></td><td class="col-term" data-label="名詞／人名"><strong>潟湖（ㄒㄧˋ ㄏㄨˊ）</strong></td><td class="col-desc" data-label="說明">受外海沙洲屏障而形成的平靜內海海域（「潟」唸 ㄒㄧˋ，勿唸 ㄒㄧㄝˋ）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:28</code></td><td class="col-term" data-label="名詞／人名"><strong>「汪洋浩瀚，可泊千艘」</strong></td><td class="col-desc" data-label="說明">古籍對台江內海寬闊規模的經典記載。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:35</code></td><td class="col-term" data-label="名詞／人名"><strong>台江內海</strong></td><td class="col-desc" data-label="說明">十七至十九世紀初涵蓋今台南市西側與安南區的巨大天然良港，當時東亞貿易心臟。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:56</code></td><td class="col-term" data-label="名詞／人名"><strong>鯤鯓（ㄎㄨㄣ ㄕㄣ）／七鯤鯓</strong></td><td class="col-desc" data-label="說明">「鯤」指大魚、「鯓」指魚脊背，形容外海南北排列的七座長條形沙洲，宛如七頭浮出水面換氣的大魚。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:20</code></td><td class="col-term" data-label="名詞／人名"><strong>一鯤鯓（安平）</strong></td><td class="col-desc" data-label="說明">七鯤鯓最北端、水深條件最佳的大員市鎮所在，即今安平古堡一帶。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:31</code></td><td class="col-term" data-label="名詞／人名"><strong>二鯤鯓（億載金城）</strong></td><td class="col-desc" data-label="說明">一鯤鯓南側的沙洲，清末於此興建二鯤鯓礮臺（億載金城）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:37</code></td><td class="col-term" data-label="名詞／人名"><strong>三鯤鯓（漁光島）</strong></td><td class="col-desc" data-label="說明">二鯤鯓南側的沙洲，經地形變遷與人工開闢航道成為今日漁光島。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:46</code></td><td class="col-term" data-label="名詞／人名"><strong>七鯤鯓（灣裡）</strong></td><td class="col-desc" data-label="說明">七座沙洲最南端，即今台南南區灣裡一帶。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:55</code></td><td class="col-term" data-label="名詞／人名"><strong>北線尾／北汕尾（ㄅㄟˇ ㄕㄢˋ ㄨㄟˇ）</strong></td><td class="col-desc" data-label="說明">台江內海北側的外海沙洲，與七鯤鯓共同構成天然防波堤，阻擋台灣海峽狂風巨浪。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:15</code></td><td class="col-term" data-label="名詞／人名"><strong>鹿耳門、大員港</strong></td><td class="col-desc" data-label="說明">穿過外海沙洲間進入台江內海的關鍵狹窄水道；「大員」為安平古稱。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:35</code></td><td class="col-term" data-label="名詞／人名"><strong>青暝蛇（台語：瞎眼的巨蛇）／曾文溪</strong></td><td class="col-desc" data-label="說明">台南老一輩對曾文溪的俗稱；上游泥岩與砂岩鬆軟，颱風暴雨時巨量泥沙沖入嘉南平原自堵河道、屢次潰堤盲目改道。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:56</code></td><td class="col-term" data-label="名詞／人名"><strong>1823 年（道光三年）七月大水</strong></td><td class="col-desc" data-label="說明">曾文溪山洪暴發，決定台江內海命運的致命改道事件。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:11</code></td><td class="col-term" data-label="名詞／人名"><strong>蘇厝甲（ㄙㄨ ㄘㄨㄛˋ ㄐㄧㄚˇ）</strong></td><td class="col-desc" data-label="說明">1823 年曾文溪潰堤決口處，洪水挾帶大量黃土泥沙由此直接倒灌台江內海。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:01</code></td><td class="col-term" data-label="名詞／人名"><strong>菅仔埔（菅：ㄐㄧㄢ；台語指野生芒草荒埔）</strong></td><td class="col-desc" data-label="說明">台江淤塞成泥灘後長滿比人還高的野生芒草荒地。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:05</code></td><td class="col-term" data-label="名詞／人名"><strong>台江陸浮</strong></td><td class="col-desc" data-label="說明">歷史文獻對 1823 年曾文溪泥沙填平內海、海面變陸地的稱呼。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:05</code></td><td class="col-term" data-label="名詞／人名"><strong>泉州、漳州（ㄓㄤ ㄓㄡ）</strong></td><td class="col-desc" data-label="說明">十九世紀中葉大批無地農民原鄉，挑著扁擔踏入高鹽分新浮覆地拓墾求生。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:16</code></td><td class="col-term" data-label="名詞／人名"><strong>安南區</strong></td><td class="col-desc" data-label="說明">昔日台江內海填平後露出的新陸地，數代農民引淡水、待梅雨颱風洗淡鹽分，才開墾出魚塭（ㄨㄣ）與旱田。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:56</code></td><td class="col-term" data-label="名詞／人名"><strong>公親寮、十二佃（ㄉㄧㄢˋ）、總頭寮／台江十六寮</strong></td><td class="col-desc" data-label="說明">安南區浮覆地上的拓荒聚落群；「寮」指竹木草寮、「佃」指承租墾地。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>11:38</code></td><td class="col-term" data-label="名詞／人名"><strong>扛厝走溪流（台語：扛著竹籠厝躲大水）</strong></td><td class="col-desc" data-label="說明">先民建輕便竹編屋「竹籠厝」，大水來襲時全莊壯丁合力整座扛往高處躲避的求生術。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:01</code></td><td class="col-term" data-label="名詞／人名"><strong>拜溪墘（ㄑㄧㄢˊ；台語：祭拜溪岸）</strong></td><td class="col-desc" data-label="說明">每年農曆七月底沿溪祭拜的傳統儀式，祈求安撫惡水、消災祈福。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:11</code></td><td class="col-term" data-label="名詞／人名"><strong>十二佃神榕</strong></td><td class="col-desc" data-label="說明">先民於道光年間在十二佃種下祈福的榕樹苗，近兩百年後長成盤根護土的巨榕。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:20</code></td><td class="col-term" data-label="名詞／人名"><strong>公親寮清水寺、厭勝物（ㄧㄚ ㄕㄥˋ ㄨˋ）</strong></td><td class="col-desc" data-label="說明">民間用以鎮水避邪的神獸與法器（「厭」在此唸 ㄧㄚ）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:28</code></td><td class="col-term" data-label="名詞／人名"><strong>北劍獅、南石象</strong></td><td class="col-desc" data-label="說明">公親寮清水寺指示安放的鎮水神獸：北側劍獅劈開惡水、南側石象鎮壓泥沙。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-2">
+  <h2>Ep02｜只在台南待了十四個月：五種視角拆解鄭成功</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:07</code></td><td class="col-term" data-label="名詞／人名"><strong>成功路、延平市場、成功大學</strong></td><td class="col-desc" data-label="說明">台南日常街景中無處不在的鄭成功地名印記。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:25</code></td><td class="col-term" data-label="名詞／人名"><strong>國姓魚／虱目魚（ㄕ ㄇㄨˋ ㄩˊ）</strong></td><td class="col-desc" data-label="說明">台南經典小吃；坊間流傳鄭成功以閩南語問「這是什麼魚？」而得名，學界另考證源自西拉雅語或西班牙語音譯。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:51</code></td><td class="col-term" data-label="名詞／人名"><strong>在台 14 個月</strong></td><td class="col-desc" data-label="說明">鄭成功自 1661 年 4 月底登陸至 1662 年 6 月 23 日病逝，實際雙腳踏在台灣的時間僅約 14 個月（相較清治 212 年、日治 50 年極為短暫）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:54</code></td><td class="col-term" data-label="名詞／人名"><strong>延平郡王祠</strong></td><td class="col-desc" data-label="說明">台南最具代表性的政治變臉地標，歷經民間私祀、清廷官祀、日本神社至戰後宮殿式建築四次重塑。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:18</code></td><td class="col-term" data-label="名詞／人名"><strong>開山王廟</strong></td><td class="col-desc" data-label="說明">鄭成功逝世後，清初民間因忌諱其「叛逆」身分而隱晦私祀的原始小廟名。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:51</code></td><td class="col-term" data-label="名詞／人名"><strong>1874 年牡丹社事件</strong></td><td class="col-desc" data-label="說明">日本出兵台灣南部引發的海防危機，促使清廷重視台灣防務與民心凝聚。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:55</code></td><td class="col-term" data-label="名詞／人名"><strong>沈葆楨（ㄕㄣˇ ㄅㄠˇ ㄓㄣ）</strong></td><td class="col-desc" data-label="說明">清廷派赴台灣籌辦防務的欽差大臣；上奏將鄭成功反清重新包裝為「各為其主」的忠義節操，於 1875 年擴建福州式「明延平郡王祠」。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:59</code></td><td class="col-term" data-label="名詞／人名"><strong>九州平戶、田川氏</strong></td><td class="col-desc" data-label="說明">鄭成功 1624 年出生於日本長崎平戶，生母田川氏為日本人（後於清軍攻破泉州安平老家時自盡）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:19</code></td><td class="col-term" data-label="名詞／人名"><strong>開山神社（1897 年）</strong></td><td class="col-desc" data-label="說明">日本台灣總督府看中鄭成功母系大和血統，將明延平郡王祠原址改建為全台首座神社（極罕見由漢人廟宇改建神社）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:03</code></td><td class="col-term" data-label="名詞／人名"><strong>1963 年華北宮殿式改建</strong></td><td class="col-desc" data-label="說明">戰後當局為紀念鄭成功來台 300 年，拆除清代福州式與日治木構遺跡，改建鋼筋水泥華北宮殿式大殿，塑造成純粹民族英雄。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:11</code></td><td class="col-term" data-label="名詞／人名"><strong>鄭芝龍</strong></td><td class="col-desc" data-label="說明">鄭成功之父，東亞最大武裝海商集團首領，後因降清與鄭成功徹底決裂。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:33</code></td><td class="col-term" data-label="名詞／人名"><strong>遷界令（1661 年）</strong></td><td class="col-desc" data-label="說明">清廷強迫東南沿海居民內遷數十里、焚毀房舍船隻，瞬間切斷鄭氏絲綢茶葉貿易與糧食供應鏈，迫使鄭成功孤注一擲攻台覓糧。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:51</code></td><td class="col-term" data-label="名詞／人名"><strong>熱蘭遮城、揆一（ㄎㄨㄟˊ ㄧ）</strong></td><td class="col-desc" data-label="說明">駐守安平熱蘭遮城的荷蘭末代長官；遭鄭軍斷水斷糧圍城九個月，於 1662 年 2 月投降。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:21</code></td><td class="col-term" data-label="名詞／人名"><strong>李科羅、馬尼拉勸降信</strong></td><td class="col-desc" data-label="說明">鄭成功趕走荷蘭人後派義大利籍神父李科羅赴菲律賓馬尼拉，發送強硬國書要求西班牙總督納貢稱臣，引發當地恐慌與血腥排華事件。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:29</code></td><td class="col-term" data-label="名詞／人名"><strong>寓兵於農／屯田政策</strong></td><td class="col-desc" data-label="說明">鄭成功為餵飽兩萬多名士兵推行的開墾政策，軍隊進駐各地種田，直接衝擊原住民族獵場與生態。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:37</code></td><td class="col-term" data-label="名詞／人名"><strong>大肚王國</strong></td><td class="col-desc" data-label="說明">台灣中部平埔族群跨部落聯盟，世代生活於中部平原。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:19</code></td><td class="col-term" data-label="名詞／人名"><strong>阿德・狗讓、楊祖（1661 年）</strong></td><td class="col-desc" data-label="說明">鄭成功時期大肚社領袖阿德・狗讓起兵反抗屯田，鄭軍中路將領楊祖中標槍戰死，鄭軍隨即反撲斬殺阿德・狗讓。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:47</code></td><td class="col-term" data-label="名詞／人名"><strong>鄭經、劉國軒（1670 年）</strong></td><td class="col-desc" data-label="說明">鄭成功逝世九年後，繼位的長子鄭經派大將劉國軒向彰化推進屯田，激起拍瀑拉族起義並展開血腥鎮壓。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:52</code></td><td class="col-term" data-label="名詞／人名"><strong>拍瀑拉族（ㄆㄞ ㄆㄨˋ ㄌㄚ ㄗㄨˊ）、沙轆社（ㄕㄚ ㄌㄨˋ ㄕㄜˋ）</strong></td><td class="col-desc" data-label="說明">大肚王國核心平埔族群與部落；1670 年遭劉國軒重創，大肚王國從此衰落。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>11:04</code></td><td class="col-term" data-label="名詞／人名"><strong>《臺海使槎錄》（ㄊㄞˊ ㄏㄞˇ ㄕˇ ㄔㄚˊ ㄌㄨˋ）</strong></td><td class="col-desc" data-label="說明">清代文獻，記載原本數百人的沙轆社經屠殺後「只剩下 6 個人潛匿海口」。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:14</code></td><td class="col-term" data-label="名詞／人名"><strong>施琅（ㄕ ㄌㄤˊ）</strong></td><td class="col-desc" data-label="說明">鄭成功早年麾下大將，因擅殺部屬潛逃，鄭成功處決其留守的父弟，種下 30 多年後（1683）施琅率清軍滅明鄭的血海深仇。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:49</code></td><td class="col-term" data-label="名詞／人名"><strong>陳昭娘、董氏（1662 年廈門密信）</strong></td><td class="col-desc" data-label="說明">留守廈門的長子鄭經與幼弟乳母陳昭娘私通生子（鄭克𡒉，ㄗㄤ）；鄭成功震怒下令處死鄭經、妻子董氏與陳昭娘母子，遭廈門守將與宗室集體抗命，終致眾叛親離、同年 6 月 23 日於高燒狂怒中病逝（虛歲 39 歲）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>15:06</code></td><td class="col-term" data-label="名詞／人名"><strong>西拉雅語</strong></td><td class="col-desc" data-label="說明">台南平原原住民族語言，學界考證「虱目魚」名稱可能源自西拉雅語或西班牙語音譯。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-3">
+  <h2>Ep03｜糖金帝國與紅磚監獄：十鼓、漁光島與晶英酒店</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:04</code></td><td class="col-term" data-label="名詞／人名"><strong>台南晶英酒店</strong></td><td class="col-desc" data-label="說明">位於西門路與和意路交叉口的五星級飯店，其原址四十年前仍為南台灣規模最大的重刑犯監獄。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:43</code></td><td class="col-term" data-label="名詞／人名"><strong>漁光島</strong></td><td class="col-desc" data-label="說明">台南海濱沙洲小島，昔日曾藏有一座免費採果的奇幻樂園。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:49</code></td><td class="col-term" data-label="名詞／人名"><strong>十鼓文創園區（仁德糖廠）</strong></td><td class="col-desc" data-label="說明">以擊鼓演出與老工業地景聞名的園區，前身為百年製糖工廠。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:31</code></td><td class="col-term" data-label="名詞／人名"><strong>糖蜜三連罐</strong></td><td class="col-desc" data-label="說明">園區內三座並排矗立的巨型生鏽鐵皮圓桶，昔日用來儲存製糖副產物糖蜜。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:44</code></td><td class="col-term" data-label="名詞／人名"><strong>車路墘製糖所（ㄔㄜ ㄌㄨˋ ㄑㄧㄢˊ）</strong></td><td class="col-desc" data-label="說明">十鼓園區前身，1909 年由三井財閥系統建廠、隔年開榨，後稱仁德糖廠，2003 年熄火停產，2005 年十鼓擊樂團接手進駐。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:54</code></td><td class="col-term" data-label="名詞／人名"><strong>三井財閥（ㄙㄢ ㄐㄧㄥˇ ㄘㄞˊ ㄈㄚˊ）</strong></td><td class="col-desc" data-label="說明">日治時期投資台灣現代化製糖工業的核心日本財團。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:55</code></td><td class="col-term" data-label="名詞／人名"><strong>「第一憨，種甘蔗予會社磅」</strong></td><td class="col-desc" data-label="說明">辛酸的台語俗諺（「憨」指傻，「予會社磅」指任憑製糖會社秤重定價），反映日治蔗農受剝削的處境。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:14</code></td><td class="col-term" data-label="名詞／人名"><strong>原料採收區域制度</strong></td><td class="col-desc" data-label="說明">日治製糖會社的壟斷制度：規定特定區域農民種的甘蔗只能賣給指定糖廠，重量、含糖量與收購價全由會社說了算。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:32</code></td><td class="col-term" data-label="名詞／人名"><strong>五分車</strong></td><td class="col-desc" data-label="說明">軌距僅國際標準一半的糖業鐵路小火車，最輝煌時全台總長逼近 3,000 公里，比台鐵主線長數倍。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:51</code></td><td class="col-term" data-label="名詞／人名"><strong>關廟線</strong></td><td class="col-desc" data-label="說明">仁德糖廠戰後營運的糖鐵路線，兼載甘蔗與歸仁、關廟通學學生進台南市區。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:43</code></td><td class="col-term" data-label="名詞／人名"><strong>台糖「分糖制度」</strong></td><td class="col-desc" data-label="說明">戰後物資匱乏時期，台糖讓蔗農按比例直接分回白砂糖或領取棧單變賣，白糖如黃金般保值，重燃種蔗意願。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:53</code></td><td class="col-term" data-label="名詞／人名"><strong>砂糖外匯（1950 年代七成以上）</strong></td><td class="col-desc" data-label="說明">1950 年代砂糖出口佔全台灣出口總值與外匯收入七成以上，換回台灣工業化起步的救命錢。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:32</code></td><td class="col-term" data-label="名詞／人名"><strong>健素糖</strong></td><td class="col-desc" data-label="說明">台糖利用製糖副產物糖蜜養豬與提煉酵母製成的土黃色營養糖果，成為一整代台灣人的集體記憶。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:58</code></td><td class="col-term" data-label="名詞／人名"><strong>三鯤鯓（ㄙㄢ ㄎㄨㄣ ㄕㄣ）</strong></td><td class="col-desc" data-label="說明">漁光島原名，本為台江內海七沙洲之一，淤積後與陸地相連，後因人工開闢安平港新航道被一刀切斷成孤島。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:44</code></td><td class="col-term" data-label="名詞／人名"><strong>黃秋茂、海濱秋茂園（1978 年）</strong></td><td class="col-desc" data-label="說明">童年貧苦買不起水果的台南囝仔（ㄐㄧㄢˇ ㄗˇ），赴日經商致富後於 1978 年在三鯤鯓木麻黃林打造免門票、水果任採的「海濱秋茂園」，園內遍布西遊記師徒、八仙過海、十二生肖、鄭成功與牧童騎水牛泥塑；後因海風鹽害交還市府沒落，北側樹叢今仍存老鐘樓遺跡。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>13:03</code></td><td class="col-term" data-label="名詞／人名"><strong>和意路、土墼埕（ㄊㄨˇ ㄐㄧ ㄔㄥˊ）</strong></td><td class="col-desc" data-label="說明">今台南晶英酒店一帶的清代舊地名，原本為曬泥磚（土墼）空地。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>13:39</code></td><td class="col-term" data-label="名詞／人名"><strong>臺南刑務所（1904 年完工）</strong></td><td class="col-desc" data-label="說明">坐落於土墼埕的日治至戰後南台灣最大重刑犯監獄，1980 年代初遷往歸仁後原體遭鏟平。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>14:11</code></td><td class="col-term" data-label="名詞／人名"><strong>賓夕凡尼亞式放射狀格局</strong></td><td class="col-desc" data-label="說明">歐美現代監獄設計：中央八角形戒護台配五條放射狀紅磚舍房，獄警原地轉一圈即可監控五條走道，造成強烈心理壓迫。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>14:41</code></td><td class="col-term" data-label="名詞／人名"><strong>山下啓次郎（ㄑㄧˇ）、山下洋輔</strong></td><td class="col-desc" data-label="說明">日本頂尖獄政建築師山下啓次郎設計臺南刑務所；其孫山下洋輔則為日本著名自由派爵士鋼琴樂手。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>16:07</code></td><td class="col-term" data-label="名詞／人名"><strong>噍吧哖事件（ㄐㄧㄠ ㄅㄚ ㄋㄧㄢˊ）／西來庵事件（1915 年）</strong></td><td class="col-desc" data-label="說明">日治台灣規模最大、死傷最慘烈的武裝抗日事件，領袖 <strong>余清芳、羅俊、江定</strong> 皆曾被關押於此監獄。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>16:25</code></td><td class="col-term" data-label="名詞／人名"><strong>治警事件（1920 年代）</strong></td><td class="col-desc" data-label="說明">知識分子爭取台灣人政治權利的抗爭事件，<strong>蔡培火、陳逢源</strong> 曾入獄於此。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>16:32</code></td><td class="col-term" data-label="名詞／人名"><strong>楊華、台灣黑色青年聯盟、《黑潮集》（1927 年）</strong></td><td class="col-desc" data-label="說明">新文學詩人楊華於 1927 年捲入台灣黑色青年聯盟被捕入獄，在鐵窗下寫出著名的 53 首詩集《黑潮集》。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>17:49</code></td><td class="col-term" data-label="名詞／人名"><strong>永福路一段、原臺南刑務所木造建築群</strong></td><td class="col-desc" data-label="說明">緊鄰晶英酒店一街之隔、奇蹟保留的百年黑瓦木造官舍，包含所長宿舍與獄警練劍道柔道的武道場 <strong>要道館</strong>。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-4">
+  <h2>Ep04｜從海上安平到硓𥑮石老宅：洋行、運河與 1846 筑馨居</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:50</code></td><td class="col-term" data-label="名詞／人名"><strong>黑水溝</strong></td><td class="col-desc" data-label="說明">先民對台灣海峽險惡海流與風浪的稱呼。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:28</code></td><td class="col-term" data-label="名詞／人名"><strong>炒糖色（ㄔㄠˇ ㄊㄤˊ ㄕㄞˇ／ㄙㄜˋ）</strong></td><td class="col-desc" data-label="說明">傳統台菜將糖炒至焦糖色為肉類上色提香的技法；清代與日治時期白糖為昂貴奢侈品，捨得用糖慢熬洋蔥、扁魚、蝦米與大骨，是產糖富城款待賓客的財力與誠意。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:16</code></td><td class="col-term" data-label="名詞／人名"><strong>阿舍菜（台語：富家少爺與望族私房菜）、姆婆（台語：大戶人家專屬私廚）</strong></td><td class="col-desc" data-label="說明">府城富商望族以時間與手工堆疊出的頂級私房手路菜。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:36</code></td><td class="col-term" data-label="名詞／人名"><strong>菊花干貝湯</strong></td><td class="col-desc" data-label="說明">經典阿舍菜：干貝、香菇、筍絲細切鋪底，覆蓋薄如宣紙的蛋皮，熱高湯沖下瞬間如菊花綻放。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:24</code></td><td class="col-term" data-label="名詞／人名"><strong>雞仔豬肚鱉（ㄅㄧㄝ）</strong></td><td class="col-desc" data-label="說明">宛如俄羅斯套娃的功夫菜：將鱉肉塞入去骨全雞，再整隻套進豬肚縫合慢燉大半天。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:19</code></td><td class="col-term" data-label="名詞／人名"><strong>酒家菜、五柳枝、魷魚螺肉蒜</strong></td><td class="col-desc" data-label="說明">日治至戰後從私宅走入高級酒樓、融合福州菜、粵菜與日式刀工的宴席菜系。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:39</code></td><td class="col-term" data-label="名詞／人名"><strong>總舖師（台語：辦桌主廚）、辦桌</strong></td><td class="col-desc" data-label="說明">將阿舍菜與酒家菜手藝帶入民間紅毯棚架、婚喪喜慶的流動外燴文化。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:37</code></td><td class="col-term" data-label="名詞／人名"><strong>《天津條約》、《北京條約》、安平開港（1865 年）</strong></td><td class="col-desc" data-label="說明">英法聯軍後清廷被迫開放台灣四口通商，安平迎來西洋商團與拱廊建築。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:04</code></td><td class="col-term" data-label="名詞／人名"><strong>德記洋行（1867 年，英商）、東興洋行（1875 年前後，德商）</strong></td><td class="col-desc" data-label="說明">安平開港兩大代表洋行（Tait &amp; Co. 與 Julius Mannich &amp; Co.），實為跨國利益角力的貿易戰場。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:34</code></td><td class="col-term" data-label="名詞／人名"><strong>樟腦、賽璐珞（ㄙㄞˋ ㄌㄨˋ ㄌㄨㄛˋ）</strong></td><td class="col-desc" data-label="說明">台灣山林天然樟腦在 19 世紀中後期既是歐美醫藥防腐必需品，更是早期塑膠（賽璐珞）與電影膠捲的關鍵原料。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:33</code></td><td class="col-term" data-label="名詞／人名"><strong>樟腦戰爭、樟腦條約（1860 年代末）</strong></td><td class="col-desc" data-label="說明">清廷地方官欲實施樟腦專賣觸怒英商，英國派軍艦赴安平外海開砲施壓，迫使清廷簽約開放洋行深入山區採購。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:05</code></td><td class="col-term" data-label="名詞／人名"><strong>大班、買辦</strong></td><td class="col-desc" data-label="說明">外國洋行駐台最高負責人稱「大班」，協助洋商與本地對接交易的華人代理人稱「買辦」。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:35</code></td><td class="col-term" data-label="名詞／人名"><strong>二鯤鯓礮臺（ㄆㄠˋ ㄊㄞˊ）／億載金城（1874 年）</strong></td><td class="col-desc" data-label="說明">沈葆楨籌辦海防時興建的台灣第一座西式現代化砲臺。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:54</code></td><td class="col-term" data-label="名詞／人名"><strong>帛爾陀（ㄅㄛˊ ㄦˇ ㄊㄨㄛˊ）、魯富</strong></td><td class="col-desc" data-label="說明">沈葆楨重金聘請的法國工程師，仿巴黎外圍防禦工事設計方形平面加四稜堡（ㄌㄥˊ ㄅㄠˇ）交叉火網結構，架設英國 <strong>阿姆斯壯大砲</strong>。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:58</code></td><td class="col-term" data-label="名詞／人名"><strong>松本虎太、臺南運河（1922–1926 年）</strong></td><td class="col-desc" data-label="說明">因安平舊港淤塞，台灣總督府派土木局技師松本虎太主持開鑿長達 3.78 公里的全新人工運河直通市中心。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>11:41</code></td><td class="col-term" data-label="名詞／人名"><strong>大天后宮媽祖乘船巡航（1926 年）</strong></td><td class="col-desc" data-label="說明">臺南運河完工通航時，地方士紳恭請大天后宮媽祖出轎乘船巡航祈福，形成現代土木與傳統信仰交融的畫面。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:21</code></td><td class="col-term" data-label="名詞／人名"><strong>戎克船（ㄖㄨㄥˊ ㄎㄜˋ ㄔㄨㄢˊ）</strong></td><td class="col-desc" data-label="說明">傳統中式木造帆船；外海大輪船無法進港時，須靠搬運船與戎克船順運河接駁進城。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:56</code></td><td class="col-term" data-label="名詞／人名"><strong>壓艙石、硓𥑮石（ㄌㄠˇ ㄍㄨˇ ㄕˊ）</strong></td><td class="col-desc" data-label="說明">帆船橫渡黑水溝時為穩定重心在船底塞滿的澎湖珊瑚礁岩；卸貨裝糖後棄置岸邊，被府城居民拿來鋪路、打地基與蓋城門。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>13:33</code></td><td class="col-term" data-label="名詞／人名"><strong>兌悅門（ㄉㄨㄟˋ ㄩㄝˋ ㄇㄣˊ，1835 年）、硓𥑮石街</strong></td><td class="col-desc" data-label="說明">道光 15 年（1835）為防範海盜與 <strong>張丙之役</strong> 等動亂，於大西門外新建面向正西方（八卦「兌」位）的西外城門，底座以硓𥑮石砌成；府城史上 14 座城門中唯一至今仍每天有人車通行的活古蹟，後方即今信義街（硓𥑮石街）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>15:31</code></td><td class="col-term" data-label="名詞／人名"><strong>筑馨居（ㄓㄨˊ ㄒㄧㄣ ㄐㄩ）、周榮棠（勇哥）</strong></td><td class="col-desc" data-label="說明">硓𥑮石街上的百年長型天井街屋（相傳建於 1846 年道光年間，亦有一說光緒年間）；老闆周榮棠（勇哥）隨舅舅習得總舖師手藝，保留紅磚天井供應預約制無菜單辦桌菜（如魷魚螺肉蒜、醬瓜蔭虱目魚肚與木桶手工豆花）。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-5">
+  <h2>Ep05｜五條港三郊江湖，與扎根府城一百六十年的長老教會</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:00</code></td><td class="col-term" data-label="名詞／人名"><strong>水仙宮市場</strong></td><td class="col-desc" data-label="說明">府城五條港歷史核心地帶最熱鬧的傳統早市。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>00:11</code></td><td class="col-term" data-label="名詞／人名"><strong>宮後街</strong></td><td class="col-desc" data-label="說明">位於水仙宮後方、全長僅約 80 公尺、號稱全台最短的老街。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:25</code></td><td class="col-term" data-label="名詞／人名"><strong>永樂町鼓茶樓（町：ㄉㄧㄥ）</strong></td><td class="col-desc" data-label="說明">位於宮後街中段、建於清光緒四年（1878）的百年狹長街屋，經修復於 2018 年開放結合茶餐與曲藝演出。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:35</code></td><td class="col-term" data-label="名詞／人名"><strong>三進兩過水</strong></td><td class="col-desc" data-label="說明">閩南商業街屋經典格局：第一進店面、第二進家人起居、第三進後臨小貨船碼頭，中間夾兩座採光通風的露天「過水」天井廊道。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:30</code></td><td class="col-term" data-label="名詞／人名"><strong>許池丰（ㄈㄥ）、金物打鐵鋪</strong></td><td class="col-desc" data-label="說明">永樂町鼓茶樓 1878 年最早屋主與其經營的農具五金打鐵鋪（後也曾作印刷廠）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:48</code></td><td class="col-term" data-label="名詞／人名"><strong>十鼓文創團隊、減法修復（2017 年底）</strong></td><td class="col-desc" data-label="說明">接手剝除數十年鐵皮違建、重現清代紅磚與三樓日式木屋架的修復方式（呼應 Ep03 仁德糖廠）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:26</code></td><td class="col-term" data-label="名詞／人名"><strong>答嘴鼓（台語：雙人對口說唱曲藝）</strong></td><td class="col-desc" data-label="說明">永樂町鼓茶樓小劇場演出的傳統台語曲藝，兩位演員一搭一唱講述台南巷弄野史。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:50</code></td><td class="col-term" data-label="名詞／人名"><strong>醉仙閣（1913 年）</strong></td><td class="col-desc" data-label="說明">起家於水仙宮、後遷大西門旁的日治頂級酒樓，昔日富商宴客與藝旦彈唱的不夜城。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:31</code></td><td class="col-term" data-label="名詞／人名"><strong>五條港</strong></td><td class="col-desc" data-label="說明">台江內海淤積後，府城人自行沿淺灘開鑿五條伸入城區的人工商用港道，由北至南為：<strong>新港墘港（ㄑㄧㄢˊ）、佛頭港、北勢港、南河港、安海港</strong>。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:04</code></td><td class="col-term" data-label="名詞／人名"><strong>神農街／北勢街</strong></td><td class="col-desc" data-label="說明">緊貼北勢港的「前店後港」重裝物流倉儲老街，今日為文青散步熱點，當年滿街是中藥、木雕與苦力汗水。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:56</code></td><td class="col-term" data-label="名詞／人名"><strong>三郊商會聯盟</strong></td><td class="col-desc" data-label="說明">清代掌握府城跨海貿易命脈的三大公會結盟：跑上海寧波的 <strong>北郊蘇萬利</strong>（注意「利」勿誤作曆）、跑泉廈南洋的 <strong>南郊金永順</strong>、掌握蔗糖出口的 <strong>糖郊李勝興</strong>。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>06:16</code></td><td class="col-term" data-label="名詞／人名"><strong>三益堂、義民團</strong></td><td class="col-desc" data-label="說明">三郊設於水仙宮廟埕的總部「三益堂」，壟斷物價、濬港修橋、調解糾紛，並自費養「義民團」維持治安，宛如清代地下市政府。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:15</code></td><td class="col-term" data-label="名詞／人名"><strong>馬雅各（1865 年）、看西街</strong></td><td class="col-desc" data-label="說明">受英國長老教會派遣來台的蘇格蘭醫師；1865 年在看西街開醫館兼禮拜堂免費看診，僅 23 天即因「挖眼掏心」謠言遭丟石頭被迫撤往高雄 <strong>旗後</strong>。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:10</code></td><td class="col-term" data-label="名詞／人名"><strong>二老口街、亭仔腳街、太平境馬雅各紀念教會</strong></td><td class="col-desc" data-label="說明">馬雅各三年後重返府城重開醫館，以現代醫學存活率贏得民間信任，催生今日市中心的太平境馬雅各紀念教會。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:46</code></td><td class="col-term" data-label="名詞／人名"><strong>巴克禮牧師</strong></td><td class="col-desc" data-label="說明">旅居台南長達 60 年的蘇格蘭牧師，1876 年創辦 <strong>台南神學院</strong> 前身。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:04</code></td><td class="col-term" data-label="名詞／人名"><strong>長榮中學、余饒理（ㄩˊ ㄖㄠˊ ㄌㄧˇ）（1885 年）</strong></td><td class="col-desc" data-label="說明">英國長老教會於 1885 年創立的台灣第一所西式中學，首任校長為余饒理。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>09:34</code></td><td class="col-term" data-label="名詞／人名"><strong>羅馬拼音白話字、《台灣府城教會報》（1885 年）</strong></td><td class="col-desc" data-label="說明">巴克禮組裝馬雅各遺留的生鐵活版印刷機，以台語羅馬拼音白話字印出台灣第一份報紙（今《台灣教會公報》），讓苦力與鐵匠也能閱讀新知。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:21</code></td><td class="col-term" data-label="名詞／人名"><strong>乙未保台（1895 年 10 月）、乃木希典（ㄋㄞˇ ㄇㄨˋ ㄒㄧ ㄉㄧㄢˇ）、劉永福</strong></td><td class="col-desc" data-label="說明">甲午戰後台灣割讓，日軍將領乃木希典兵臨台南城外，城內領導人劉永福搭船離台致全城大亂。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>10:49</code></td><td class="col-term" data-label="名詞／人名"><strong>宋忠堅牧師、二行庄（ㄦˋ ㄏㄤˊ ㄓㄨㄤ）和平開城</strong></td><td class="col-desc" data-label="說明">地方士紳託付巴克禮與宋忠堅牧師率台灣信徒，手提畫有英國國旗的紙燈籠、沿路唱聖詩摸黑出城往二行庄面見乃木希典，換來隔日清晨日軍和平進城，使台南免於戰火屠城。</td></tr></tbody></table></div>
+<hr>
+</section>
+<section class="doc-section" id="sec-6">
+  <h2>Ep06｜一雙小腳的洋樓與桂子山起飛的雷虎</h2>
+  <div class="table-wrap"><table class="glossary-table"><thead><tr><th>時間</th><th>名詞／人名</th><th>說明</th></tr></thead><tbody><tr class="entry-row"><td class="col-time" data-label="時間"><code>01:40</code></td><td class="col-term" data-label="名詞／人名"><strong>西門路二段</strong></td><td class="col-desc" data-label="說明">藏著無尾巷四層半復古洋樓的台南老城街區。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>02:25</code></td><td class="col-term" data-label="名詞／人名"><strong>赤崁西樓／洪東亞大樓／赤崁璽樓（ㄔˋ ㄎㄢˇ ㄒㄧˇ ㄌㄡˊ）</strong></td><td class="col-desc" data-label="說明">1953 年於戰後物資管制年代在狹窄巷弄改建的四層半豪宅；原稱洪東亞大樓、赤崁西樓，後由修復團隊雅化為「赤崁璽樓」（今為蔬食餐廳）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:14</code></td><td class="col-term" data-label="名詞／人名"><strong>林百貨</strong></td><td class="col-desc" data-label="說明">戰後初期台南最高指標建築（五層樓），凸顯四層半的洪東亞大樓在當年有多驚人。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>03:24</code></td><td class="col-term" data-label="名詞／人名"><strong>洪定根、洪定基、東亞製靴工場（ㄒㄩㄝ）</strong></td><td class="col-desc" data-label="說明">靠頂級手工皮鞋起家的洪氏兄弟，1953 年買下巷內舊日式木平房，順著原有結構耗時七年往上擴建。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>04:45</code></td><td class="col-term" data-label="名詞／人名"><strong>臺南大舞台</strong></td><td class="col-desc" data-label="說明">當年台南最熱鬧的戲院；相傳洪家兄弟為讓纏足（裹小腳）行動不便、愛看歌仔戲與布袋戲的老母親不必擠上街頭，特地加高樓層並留設寬敞陽台，讓母親在樓頂即可遠望大舞台熱鬧並眺望赤崁樓屋瓦。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>05:04</code></td><td class="col-term" data-label="名詞／人名"><strong>蔡老晒（ㄘㄞˋ ㄌㄠˇ ㄕㄞˋ）</strong></td><td class="col-desc" data-label="說明">當時台南極具盛名的傳統建築師，受託在狹窄巷弄裡保留舊木屋架往上擴建。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>07:08</code></td><td class="col-term" data-label="名詞／人名"><strong>和洋共構、實木桁架（ㄏㄥˊ ㄐㄧㄚˋ）、八卦窗櫺（ㄌㄧㄥˊ）</strong></td><td class="col-desc" data-label="說明">建築融合多種美學：頂層保留日式實木桁架與黑瓦、長廊採西洋圓弧拱廊、窗戶則配中式吉祥八卦造型窗櫺與手工鐵窗花。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:02</code></td><td class="col-term" data-label="名詞／人名"><strong>化合便所、磨石子旋轉樓梯</strong></td><td class="col-desc" data-label="說明">1950 年代極前衛的居家設備：早期沖水化糞池系統，以及水磨打磨光滑冰涼的磨石子階梯。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>08:49</code></td><td class="col-term" data-label="名詞／人名"><strong>洗石子工法、「洪、東、亞」陽台密碼</strong></td><td class="col-desc" data-label="說明">匠師趁水泥半乾未乾時以海綿沾水洗出碎石子的工藝；從頂樓往下至三樓陽台欄杆正中央，以深淺石子由上而下嵌入「洪」「東」「亞」三個家族大字。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>11:25</code></td><td class="col-term" data-label="名詞／人名"><strong>水交社文化園區、桂子山</strong></td><td class="col-desc" data-label="說明">台南舊城南區罕見的天然隆起小丘；明清時代原為荒野墓葬區（墳山），20 世紀起成為見證兩代飛官命運的航空地標。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:15</code></td><td class="col-term" data-label="名詞／人名"><strong>臺南飛行場（1937 年擴建）、水交社</strong></td><td class="col-desc" data-label="說明">日軍因應南進戰略擴建南郊機場並建海軍航空隊高階軍官木造宿舍群；「水交社」原為日本海軍將官俱樂部之名，後成宿舍區代稱。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>12:56</code></td><td class="col-term" data-label="名詞／人名"><strong>臺南海軍航空隊（1941 年 10 月）、三菱零式戰鬥機（零戰）</strong></td><td class="col-desc" data-label="說明">太平洋戰爭前夕於台南成軍的精銳部隊，1941 年 12 月 8 日即自台南機場超長距離起飛突襲菲律賓美軍基地。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>13:37</code></td><td class="col-term" data-label="名詞／人名"><strong>臺南空的三羽烏（坂井三郎 ㄅㄢˇ ㄐㄧㄥˇ、西澤廣義、太田敏夫）</strong></td><td class="col-desc" data-label="說明">臺南海軍航空隊三位著名王牌飛行員；節目亦澄清：水交社為海軍高階軍官宿舍，並非神風特攻隊訓練基地。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>14:56</code></td><td class="col-term" data-label="名詞／人名"><strong>神風特攻隊、玉碎精神、《大空的武士》</strong></td><td class="col-desc" data-label="說明">西澤廣義末期曾奉命為首批特攻隊護航後被擊落戰死；右眼失明、半身麻痺仍奇蹟單手飛返基地生還的坂井三郎，戰後在暢銷回憶錄《大空的武士》中強烈痛批特攻戰術把精英當免洗消耗品。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>17:45</code></td><td class="col-term" data-label="名詞／人名"><strong>空軍第一戰術戰鬥機聯隊、將軍村</strong></td><td class="col-desc" data-label="說明">1945 年後由中華民國空軍接收台南機場與水交社，日式榻榻米宿舍住進來自大江南北的飛官與眷屬，走出數十位空軍將領而有「將軍村」之稱。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>18:35</code></td><td class="col-term" data-label="名詞／人名"><strong>周志開、志開新村（1968 年）</strong></td><td class="col-desc" data-label="說明">為紀念抗戰首位獲頒青天白日勳章的空戰英雄周志開，眷村於 1968 年一度正式改名志開新村（老台南人仍慣稱水交社）。</td></tr><tr class="entry-row"><td class="col-time" data-label="時間"><code>19:18</code></td><td class="col-term" data-label="名詞／人名"><strong>雷虎特技小組（1953 年）</strong></td><td class="col-desc" data-label="說明">與洪東亞大樓動工同一年於台南基地正式成立的空軍飛行特技小組，飛官與眷屬多居水交社；2004 年眷村搬遷後經文史搶救，終在 2019 年底以水交社文化園區重新開放。</td></tr></tbody></table></div>
+</section>
+
+    <div id="noResults" class="no-results">找不到符合關鍵字的項目。</div>
+  </main>
+  <script>
+    (function () {
+      const input = document.getElementById('searchInput');
+      const countEl = document.getElementById('searchCount');
+      const noResults = document.getElementById('noResults');
+      const sections = Array.from(document.querySelectorAll('.doc-section'));
+      if (!input) return;
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let totalMatches = 0;
+        let visibleSections = 0;
+
+        sections.forEach(function (sec) {
+          const rows = Array.from(sec.querySelectorAll('tr.entry-row'));
+          if (rows.length === 0) {
+            const hit = !q || sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? '' : 'none';
+            if (hit) visibleSections++;
+            return;
+          }
+          let secMatches = 0;
+          rows.forEach(function (row) {
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = hit ? '' : 'none';
+            if (hit) {
+              secMatches++;
+              totalMatches++;
+            }
+          });
+          sec.style.display = secMatches > 0 ? '' : 'none';
+          if (secMatches > 0) visibleSections++;
+        });
+
+        if (q) {
+          countEl.style.display = 'inline';
+          countEl.textContent = `找到 ${totalMatches} 筆`;
+          noResults.style.display = visibleSections === 0 ? 'block' : 'none';
+        } else {
+          countEl.style.display = 'none';
+          noResults.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
