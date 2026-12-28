@@ -98,6 +98,7 @@
   ],
   "episodes": [
     {
+      "guid": "cave01_ep01",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -168,6 +169,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep01"
     },
     {
+      "guid": "cave01_ep02",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -238,6 +240,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep02"
     },
     {
+      "guid": "cave01_ep03",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -301,6 +304,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep03"
     },
     {
+      "guid": "cave01_ep04",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -371,6 +375,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep04"
     },
     {
+      "guid": "cave01_ep05",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -441,6 +446,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep05"
     },
     {
+      "guid": "cave01_ep06",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -511,6 +517,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep06"
     },
     {
+      "guid": "cave01_ep07",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -581,6 +588,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep07"
     },
     {
+      "guid": "cave01_ep08",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -651,6 +659,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep08"
     },
     {
+      "guid": "cave01_ep09",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -728,6 +737,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep09"
     },
     {
+      "guid": "cave01_ep10",
       "series_id": "cave01",
       "cave_number": "第一窟",
       "series_title": "漢字大遷徙：近代中日詞彙革命",
@@ -805,6 +815,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave01/ep10"
     },
     {
+      "guid": "cave02_ep01",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -832,6 +843,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep01"
     },
     {
+      "guid": "cave02_ep02",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -859,6 +871,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep02"
     },
     {
+      "guid": "cave02_ep03",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -886,6 +899,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep03"
     },
     {
+      "guid": "cave02_ep04",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -949,6 +963,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep04"
     },
     {
+      "guid": "cave02_ep05",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -976,6 +991,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep05"
     },
     {
+      "guid": "cave02_ep06",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -1003,6 +1019,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep06"
     },
     {
+      "guid": "cave02_ep07",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -1030,6 +1047,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep07"
     },
     {
+      "guid": "cave02_ep08",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -1057,6 +1075,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep08"
     },
     {
+      "guid": "cave02_ep09",
       "series_id": "cave02",
       "cave_number": "第二窟",
       "series_title": "日本鰻魚巡禮：從江戶炭火到極致美味的一滴入魂",
@@ -1084,6 +1103,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave02/ep09"
     },
     {
+      "guid": "cave03_ep01",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1147,6 +1167,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep01"
     },
     {
+      "guid": "cave03_ep02",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1210,6 +1231,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep02"
     },
     {
+      "guid": "cave03_ep03",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1273,6 +1295,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep03"
     },
     {
+      "guid": "cave03_ep04",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1336,6 +1359,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep04"
     },
     {
+      "guid": "cave03_ep05",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1406,6 +1430,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep05"
     },
     {
+      "guid": "cave03_ep06",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1469,6 +1494,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep06"
     },
     {
+      "guid": "cave03_ep07",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1546,6 +1572,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep07"
     },
     {
+      "guid": "cave03_ep08",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1623,6 +1650,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep08"
     },
     {
+      "guid": "cave03_ep09",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1700,6 +1728,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep09"
     },
     {
+      "guid": "cave03_ep10",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1777,6 +1806,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep10"
     },
     {
+      "guid": "cave03_ep11",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1847,6 +1877,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep11"
     },
     {
+      "guid": "cave03_ep12",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -1924,6 +1955,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep12"
     },
     {
+      "guid": "cave03_ep13",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2001,6 +2033,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep13"
     },
     {
+      "guid": "cave03_ep14",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2078,6 +2111,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep14"
     },
     {
+      "guid": "cave03_ep15",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2148,6 +2182,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep15"
     },
     {
+      "guid": "cave03_ep16",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2211,6 +2246,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep16"
     },
     {
+      "guid": "cave03_ep17",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2281,6 +2317,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep17"
     },
     {
+      "guid": "cave03_ep18",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2358,6 +2395,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep18"
     },
     {
+      "guid": "cave03_ep19",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2435,6 +2473,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep19"
     },
     {
+      "guid": "cave03_ep20",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2505,6 +2544,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep20"
     },
     {
+      "guid": "cave03_ep21",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2568,6 +2608,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep21"
     },
     {
+      "guid": "cave03_ep22",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2638,6 +2679,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep22"
     },
     {
+      "guid": "cave03_ep23",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2708,6 +2750,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep23"
     },
     {
+      "guid": "cave03_ep24",
       "series_id": "cave03",
       "cave_number": "第三窟",
       "series_title": "日本動畫全史：從每秒八張畫到串流帝國",
@@ -2778,6 +2821,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave03/ep24"
     },
     {
+      "guid": "cave04_ep01",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -2855,6 +2899,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep01"
     },
     {
+      "guid": "cave04_ep02",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -2932,6 +2977,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep02"
     },
     {
+      "guid": "cave04_ep03",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3009,6 +3055,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep03"
     },
     {
+      "guid": "cave04_ep04",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3086,6 +3133,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep04"
     },
     {
+      "guid": "cave04_ep05",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3163,6 +3211,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep05"
     },
     {
+      "guid": "cave04_ep06",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3240,6 +3289,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep06"
     },
     {
+      "guid": "cave04_ep07",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3317,6 +3367,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep07"
     },
     {
+      "guid": "cave04_ep08",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3394,6 +3445,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep08"
     },
     {
+      "guid": "cave04_ep09",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3471,6 +3523,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep09"
     },
     {
+      "guid": "cave04_ep10",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3548,6 +3601,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep10"
     },
     {
+      "guid": "cave04_ep11",
       "series_id": "cave04",
       "cave_number": "第四窟",
       "series_title": "中國佛教造像：從漢代初傳到大唐盛世",
@@ -3625,6 +3679,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave04/ep11"
     },
     {
+      "guid": "cave05_ep01",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -3688,6 +3743,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep01"
     },
     {
+      "guid": "cave05_ep02",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -3758,6 +3814,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep02"
     },
     {
+      "guid": "cave05_ep03",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -3821,6 +3878,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep03"
     },
     {
+      "guid": "cave05_ep04",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -3884,6 +3942,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep04"
     },
     {
+      "guid": "cave05_ep05",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -3954,6 +4013,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep05"
     },
     {
+      "guid": "cave05_ep06",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4017,6 +4077,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep06"
     },
     {
+      "guid": "cave05_ep07",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4080,6 +4141,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep07"
     },
     {
+      "guid": "cave05_ep08",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4143,6 +4205,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep08"
     },
     {
+      "guid": "cave05_ep09",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4206,6 +4269,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep09"
     },
     {
+      "guid": "cave05_ep10",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4269,6 +4333,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep10"
     },
     {
+      "guid": "cave05_ep11",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4332,6 +4397,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep11"
     },
     {
+      "guid": "cave05_ep12",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4395,6 +4461,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep12"
     },
     {
+      "guid": "cave05_ep13",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4458,6 +4525,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep13"
     },
     {
+      "guid": "cave05_ep14",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4521,6 +4589,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep14"
     },
     {
+      "guid": "cave05_ep15",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4584,6 +4653,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep15"
     },
     {
+      "guid": "cave05_ep16",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4647,6 +4717,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep16"
     },
     {
+      "guid": "cave05_ep17",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4710,6 +4781,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep17"
     },
     {
+      "guid": "cave05_ep18",
       "series_id": "cave05",
       "cave_number": "第五窟",
       "series_title": "台灣廟宇：神跟著人走，從渡海香火到百年匠師",
@@ -4773,6 +4845,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave05/ep18"
     },
     {
+      "guid": "cave06_ep01",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4800,6 +4873,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep01"
     },
     {
+      "guid": "cave06_ep02",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4827,6 +4901,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep02"
     },
     {
+      "guid": "cave06_ep03",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4854,6 +4929,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep03"
     },
     {
+      "guid": "cave06_ep04",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4881,6 +4957,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep04"
     },
     {
+      "guid": "cave06_ep05",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4908,6 +4985,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep05"
     },
     {
+      "guid": "cave06_ep06",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4935,6 +5013,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep06"
     },
     {
+      "guid": "cave06_ep07",
       "series_id": "cave06",
       "cave_number": "第六窟",
       "series_title": "林徽因：屋頂上的人",
@@ -4962,6 +5041,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave06/ep07"
     },
     {
+      "guid": "cave07_ep01",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -4989,6 +5069,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep01"
     },
     {
+      "guid": "cave07_ep02",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5016,6 +5097,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep02"
     },
     {
+      "guid": "cave07_ep03",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5043,6 +5125,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep03"
     },
     {
+      "guid": "cave07_ep04",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5070,6 +5153,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep04"
     },
     {
+      "guid": "cave07_ep05",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5097,6 +5181,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep05"
     },
     {
+      "guid": "cave07_ep06",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5124,6 +5209,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep06"
     },
     {
+      "guid": "cave07_ep07",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5151,6 +5237,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep07"
     },
     {
+      "guid": "cave07_ep08",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5178,6 +5265,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep08"
     },
     {
+      "guid": "cave07_ep09",
       "series_id": "cave07",
       "cave_number": "第七窟",
       "series_title": "張愛玲：華麗之外",
@@ -5205,6 +5293,7 @@
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep09"
     },
     {
+      "guid": "cave08_ep01",
       "series_id": "cave08",
       "cave_number": "第八窟",
       "series_title": "東西的故事",
