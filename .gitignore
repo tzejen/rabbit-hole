@@ -19,6 +19,8 @@ local_paths.json
 caves.txt
 private_caves.txt
 channel.txt
+/p/index.html
+/p/private_series.json
 *.py
 *.bat
 .wrangler/
