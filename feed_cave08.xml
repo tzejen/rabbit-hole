@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>兔子洞筆記・第八窟：東西的故事</title>
+    <itunes:subtitle>Notes from the Rabbit Hole</itunes:subtitle>
+    <language>zh-tw</language>
+    <itunes:summary>兔子洞筆記系列專題：東西的故事</itunes:summary>
+    <description>兔子洞筆記系列專題：東西的故事</description>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave08.jpg"/>
+    <copyright>© 2026 兔子洞筆記</copyright>
+    <itunes:author>兔子洞筆記</itunes:author>
+    <itunes:owner>
+      <itunes:name>兔子洞筆記</itunes:name>
+      <itunes:email></itunes:email>
+    </itunes:owner>
+    <itunes:category text="History">
+      <itunes:category text="Asian History"/>
+    </itunes:category>
+    <item>
+      <title>H08E01 同一種葡萄，兩種個性：Rioja 與斗羅河岸的田帕尼優</title>
+      <itunes:title>H08E01 同一種葡萄，兩種個性：Rioja 與斗羅河岸的田帕尼優</itunes:title>
+      <itunes:season>8</itunes:season>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <pubDate>Mon, 28 Dec 2026 09:32:38 +0000</pubDate>
+      <guid isPermaLink="false">cave08_ep01</guid>
+      <enclosure url="https://rabbit-hole-media.tzejen.workers.dev/cave08_ep01.m4a" length="14318196" type="audio/mp4"/>
+      <itunes:duration>639.37</itunes:duration>
+      <itunes:summary>同一種葡萄田帕尼優，只隔著一道德曼達山脈，在 Rioja 與斗羅河岸卻活出截然不同的性格：一邊受溫和大西洋海風與長年美國橡木桶陳年打磨出細緻優雅；另一邊在海拔七百五十至九百多公尺高原、日夜極端溫差與霜害裡鍛鍊出深邃骨架。從風土氣候、果粒與基因遷徙，到 Manuel Quintano、Luciano Murrieta、維加西西里亞與 Alejandro Fernández 的釀酒史，一次拆解西班牙兩大經典紅酒產區。</itunes:summary>
+      <description>同一種葡萄田帕尼優，只隔著一道德曼達山脈，在 Rioja 與斗羅河岸卻活出截然不同的性格：一邊受溫和大西洋海風與長年美國橡木桶陳年打磨出細緻優雅；另一邊在海拔七百五十至九百多公尺高原、日夜極端溫差與霜害裡鍛鍊出深邃骨架。從風土氣候、果粒與基因遷徙，到 Manuel Quintano、Luciano Murrieta、維加西西里亞與 Alejandro Fernández 的釀酒史，一次拆解西班牙兩大經典紅酒產區。</description>
+      <content:encoded><![CDATA[<p>同一種葡萄田帕尼優，只隔著一道德曼達山脈，在 Rioja 與斗羅河岸卻活出截然不同的性格：一邊受溫和大西洋海風與長年美國橡木桶陳年打磨出細緻優雅；另一邊在海拔七百五十至九百多公尺高原、日夜極端溫差與霜害裡鍛鍊出深邃骨架。從風土氣候、果粒與基因遷徙，到 Manuel Quintano、Luciano Murrieta、維加西西里亞與 Alejandro Fernández 的釀酒史，一次拆解西班牙兩大經典紅酒產區。</p>]]></content:encoded>
+      <itunes:image href="https://tzejen.github.io/rabbit-hole/assets/cover_cave08.jpg"/>
+    </item>
+  </channel>
+</rss>

@@ -27,6 +27,7 @@ ASSETS_DIR = os.path.join(DIST_DIR, "assets")
 SUBS_DIR = os.path.join(ASSETS_DIR, "subs")
 CHANNEL_TXT_PATH = os.path.join(DIST_DIR, "channel.txt")
 CAVES_TXT_PATH = os.path.join(DIST_DIR, "caves.txt")
+PUB_DATES_PATH = os.path.join(DIST_DIR, "pub_dates.json")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 os.makedirs(SUBS_DIR, exist_ok=True)
 
@@ -344,9 +345,71 @@ def format_duration(seconds):
     return f"{m:02d}:{s:02d}"
 
 
+def load_pub_dates(path=PUB_DATES_PATH):
+    """Load persisted first-published ISO-8601 UTC timestamps keyed by episode guid."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected JSON object in {path}")
+    return data
+
+
+def save_pub_dates(pub_dates, path=PUB_DATES_PATH):
+    """Persist first-published ISO-8601 UTC timestamps keyed by episode guid."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(pub_dates, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+
+
+def resolve_episode_pub_date(s_info, ep_num, pub_dates, now_utc=None):
+    """Resolve an episode's publication timestamp (UTC).
+
+    Returns (pub_date_dt, was_added).
+    - Existing guid in pub_dates: always reuse it verbatim (even if series status changes).
+    - Ongoing series (status == '連載中') with a new guid: record current UTC time once.
+    - Otherwise: preserve legacy date formula for already-published completed series.
+    """
+    guid = f"{s_info['id']}_ep{ep_num:02d}"
+    if guid in pub_dates:
+        parsed = datetime.fromisoformat(pub_dates[guid])
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        else:
+            parsed = parsed.astimezone(timezone.utc)
+        return parsed, False
+
+    if s_info.get("status") == "連載中":
+        ts = now_utc if now_utc is not None else datetime.now(timezone.utc)
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        else:
+            ts = ts.astimezone(timezone.utc)
+        ts = ts.replace(microsecond=0)
+        pub_dates[guid] = ts.isoformat()
+        return ts, True
+
+    if s_info["id"] == "cave01":
+        pub_date = datetime(2026, 10, 24, 12, ep_num, 0, tzinfo=timezone.utc)
+    elif s_info["id"] == "cave02":
+        pub_date = datetime(2026, 10, 29, 12, ep_num, 0, tzinfo=timezone.utc)
+    elif s_info["id"] == "cave03":
+        pub_date = datetime(2026, 10, 28, 12, ep_num, 0, tzinfo=timezone.utc)
+    else:
+        pub_date = datetime(2026, 11, 22, 12, 0, 0, tzinfo=timezone.utc) + timedelta(
+            days=s_info["season_num"] - 4, minutes=ep_num
+        )
+    return pub_date, False
+
+
 def scan_and_collect_episodes():
     all_episodes = []
     active_vtt_files = set()
+    pub_dates = load_pub_dates()
+    pub_dates_dirty = False
+    build_now_utc = datetime.now(timezone.utc).replace(microsecond=0)
+    new_ongoing_count = 0
 
     # 1. Copy channel cover
     src_ch_cover = os.path.join(DIST_DIR, CHANNEL_META["cover_filename"])
@@ -386,16 +449,15 @@ def scan_and_collect_episodes():
             file_size = os.path.getsize(fpath)
             chapters = get_audio_chapters(fpath)
 
-            if s_info["id"] == "cave01":
-                pub_date = datetime(2026, 10, 24, 12, ep_num, 0, tzinfo=timezone.utc)
-            elif s_info["id"] == "cave02":
-                pub_date = datetime(2026, 10, 29, 12, ep_num, 0, tzinfo=timezone.utc)
-            elif s_info["id"] == "cave03":
-                pub_date = datetime(2026, 10, 28, 12, ep_num, 0, tzinfo=timezone.utc)
-            else:
-                pub_date = datetime(2026, 11, 22, 12, 0, 0, tzinfo=timezone.utc) + timedelta(
-                    days=s_info["season_num"] - 4, minutes=ep_num
-                )
+            pub_date, added_pub_date = resolve_episode_pub_date(
+                s_info,
+                ep_num,
+                pub_dates,
+                now_utc=build_now_utc + timedelta(seconds=new_ongoing_count),
+            )
+            if added_pub_date:
+                new_ongoing_count += 1
+                pub_dates_dirty = True
 
             # Standard ASCII release filename for CDN / R2 (streamed directly without local duplicates)
             release_fname = item["audio_release_name"]
@@ -447,6 +509,10 @@ def scan_and_collect_episodes():
             vid_note = f" + VIDEO ({video_file_size / (1024*1024):.1f} MB)" if has_video else ""
             sub_note = " + VTT" if vtt_generated else ""
             print(f"  [OK] Ep{ep_num:02d} -> {release_fname}: {title_tag} ({ep_data['duration_fmt']}, {len(chapters)} chs{vid_note}{sub_note})")
+
+    if pub_dates_dirty:
+        save_pub_dates(pub_dates)
+        print(f"[OK] Saved {len(pub_dates)} episode pub_dates -> {os.path.basename(PUB_DATES_PATH)}")
 
     if os.path.isdir(SUBS_DIR):
         for existing_sub in os.listdir(SUBS_DIR):

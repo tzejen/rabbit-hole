@@ -98,6 +98,18 @@
       "season_num": 7,
       "status": "已上線",
       "publish_mode": ""
+    },
+    {
+      "id": "cave08",
+      "cave_number": "第八窟",
+      "title": "東西的故事",
+      "description": "從一株高山野草、一道木構斜槓到兩千年不壞的混凝土，《東西的故事》專門收集藏在微小事物裡的材質、工藝、工程力學與底層構造。每一集都是可獨立收聽的知識切片，不定期更新，中英文單集交錯收錄。",
+      "dir": "C:\\cowork\\rabbit-hole-studio\\東西的故事",
+      "cover_src": "C:\\cowork\\rabbit-hole-studio\\東西的故事\\cover.jpg",
+      "cover_dst_name": "cover_cave08.jpg",
+      "season_num": 8,
+      "status": "連載中",
+      "publish_mode": ""
     }
   ],
   "episodes": [
@@ -5295,6 +5307,34 @@
       "video_file_size": 0,
       "subtitle_url": "",
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave07/ep09"
+    },
+    {
+      "series_id": "cave08",
+      "cave_number": "第八窟",
+      "series_title": "東西的故事",
+      "season": 8,
+      "episode": 1,
+      "title": "H08E01 同一種葡萄，兩種個性：Rioja 與斗羅河岸的田帕尼優",
+      "filename": "01_v1.0_Rioja與斗羅河岸的田帕尼優.m4a",
+      "release_filename": "cave08_ep01.m4a",
+      "audio_url": "https://rabbit-hole-media.tzejen.workers.dev/cave08_ep01.m4a",
+      "local_path": "C:\\cowork\\rabbit-hole-studio\\東西的故事\\01_v1.0_Rioja與斗羅河岸的田帕尼優.m4a",
+      "file_size": 14318196,
+      "duration_sec": 639.37,
+      "duration_fmt": "10:39",
+      "artist": "兔子洞筆記",
+      "summary": "同一種葡萄田帕尼優，只隔著一道德曼達山脈，在 Rioja 與斗羅河岸卻活出截然不同的性格：一邊受溫和大西洋海風與長年美國橡木桶陳年打磨出細緻優雅；另一邊在海拔七百五十至九百多公尺高原、日夜極端溫差與霜害裡鍛鍊出深邃骨架。從風土氣候、果粒與基因遷徙，到 Manuel Quintano、Luciano Murrieta、維加西西里亞與 Alejandro Fernández 的釀酒史，一次拆解西班牙兩大經典紅酒產區。",
+      "full_notes": "同一種葡萄田帕尼優，只隔著一道德曼達山脈，在 Rioja 與斗羅河岸卻活出截然不同的性格：一邊受溫和大西洋海風與長年美國橡木桶陳年打磨出細緻優雅；另一邊在海拔七百五十至九百多公尺高原、日夜極端溫差與霜害裡鍛鍊出深邃骨架。從風土氣候、果粒與基因遷徙，到 Manuel Quintano、Luciano Murrieta、維加西西里亞與 Alejandro Fernández 的釀酒史，一次拆解西班牙兩大經典紅酒產區。",
+      "chapters": [],
+      "cover_image": "assets/cover_cave08.jpg",
+      "pub_date_rfc822": "Mon, 28 Dec 2026 09:32:38 +0000",
+      "pub_date_iso": "2026-12-28T09:32:38+00:00",
+      "has_video": false,
+      "video_url": "",
+      "video_release_filename": "",
+      "video_file_size": 0,
+      "subtitle_url": "",
+      "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave08/ep01"
     }
   ]
 }
