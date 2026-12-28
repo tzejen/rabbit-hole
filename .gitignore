@@ -14,3 +14,12 @@ Covers_Jiezi/
 # Audio binaries staging for GitHub Release
 Release_Audio/
 
+# Local filesystem path mappings, build configs, scripts, and tool caches (stay on PC only; never publish)
+local_paths.json
+caves.txt
+private_caves.txt
+channel.txt
+*.py
+*.bat
+.wrangler/
+
