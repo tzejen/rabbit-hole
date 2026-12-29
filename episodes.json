@@ -94,6 +94,16 @@
       "season_num": 8,
       "status": "連載中",
       "publish_mode": ""
+    },
+    {
+      "id": "cave09",
+      "cave_number": "第九窟",
+      "title": "藝術家與作品",
+      "description": "不談浮面的名人八卦，只看創作者如何把技藝磨成作品。《藝術家與作品》透過劇作家、演員、裁縫與各領域手藝人的關鍵選擇與工作方法，拆解那些真正撐起戲劇、電影、服裝與藝術的幕後工夫。",
+      "cover_dst_name": "cover_cave09.jpg",
+      "season_num": 9,
+      "status": "連載中",
+      "publish_mode": ""
     }
   ],
   "episodes": [
@@ -5319,6 +5329,34 @@
       "video_file_size": 0,
       "subtitle_url": "",
       "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave08/ep01"
+    },
+    {
+      "guid": "cave09_ep01",
+      "series_id": "cave09",
+      "cave_number": "第九窟",
+      "series_title": "藝術家與作品",
+      "season": 9,
+      "episode": 1,
+      "title": "H09E01 從全聚德烤鴨刀法到大漠客棧與紫禁城：劇作家何冀平的京港寫作課",
+      "filename": "01_v1.0_劇作家何冀平的京港寫作課.m4a",
+      "release_filename": "cave09_ep01.m4a",
+      "audio_url": "https://rabbit-hole-media.tzejen.workers.dev/cave09_ep01.m4a",
+      "file_size": 12516340,
+      "duration_sec": 594.77,
+      "duration_fmt": "09:54",
+      "artist": "兔子洞筆記",
+      "summary": "寫出北京人藝三大經典之一《天下第一樓》的劇作家，與幫徐克寫《新龍門客棧》片人腿絕招的編劇，其實是同一個人。從十七歲在延安打麥場靠馬燈照亮的第一齣戲、為寫《天下第一樓》在全聚德蹲點三年考取二級廚師證書，到移居香港在極限死線裡淬鍊《新龍門客棧》與《德齡與慈禧》，拆解何冀平如何用京港雙重視野與「借小人物寫大歷史」的編劇心法，把大時代裡的人物寫活。",
+      "full_notes": "寫出北京人藝三大經典之一《天下第一樓》的劇作家，與幫徐克寫《新龍門客棧》片人腿絕招的編劇，其實是同一個人。從十七歲在延安打麥場靠馬燈照亮的第一齣戲、為寫《天下第一樓》在全聚德蹲點三年考取二級廚師證書，到移居香港在極限死線裡淬鍊《新龍門客棧》與《德齡與慈禧》，拆解何冀平如何用京港雙重視野與「借小人物寫大歷史」的編劇心法，把大時代裡的人物寫活。",
+      "chapters": [],
+      "cover_image": "assets/cover_cave09.jpg",
+      "pub_date_rfc822": "Tue, 29 Dec 2026 09:31:23 +0000",
+      "pub_date_iso": "2026-12-29T09:31:23+00:00",
+      "has_video": false,
+      "video_url": "",
+      "video_release_filename": "",
+      "video_file_size": 0,
+      "subtitle_url": "",
+      "web_episode_url": "https://tzejen.github.io/rabbit-hole/#cave09/ep01"
     }
   ]
 }
